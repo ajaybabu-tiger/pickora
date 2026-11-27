@@ -1,0 +1,88 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-inter: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-manrope: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --color-offwhite: #F8F8F5;
+  --color-charcoal: #171A19;
+  --color-emerald: #167A56;
+  --color-sage: #DDE9E1;
+  --color-softgrey: #E9EBE8;
+}
+
+body {
+  color: #171A19;
+  background-color: #F8F8F5;
+  font-family: var(--font-inter);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-manrope);
+  letter-spacing: -0.02em;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F8F8F5;
+}
+::-webkit-scrollbar-thumb {
+  background: #DDE9E1;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #167A56;
+}
+
+/* Editorial selection */
+::selection {
+  background-color: #DDE9E1;
+  color: #171A19;
+}
+
+/* Interactive focus ring */
+:focus-visible {
+  outline: 2px solid #167A56;
+  outline-offset: 2px;
+}
+
+/* Image reveal animation */
+@keyframes subtleFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: subtleFadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Badge pulse */
+@keyframes softPulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.pulse-indicator {
+  animation: softPulse 2s ease-in-out infinite;
+}
+
