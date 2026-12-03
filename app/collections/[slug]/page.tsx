@@ -26,8 +26,8 @@ export default async function CollectionDetailPage({ params }: CollectionPagePro
   if (!collection) notFound();
 
   const allProducts = await productService.getAll();
-  const matchedProducts = collection.slug === 'under-99'
-    ? allProducts.filter(p => p.under999 || p.price <= 99)
+  const matchedProducts = collection.slug === 'under-999' || collection.slug === 'under-99'
+    ? allProducts.filter(p => p.under999 || p.price <= 999)
     : allProducts.filter(p => collection.productIds.includes(p.id));
 
   return (
@@ -42,29 +42,32 @@ export default async function CollectionDetailPage({ params }: CollectionPagePro
       </div>
 
       {/* Collection Banner */}
-      <div className="relative rounded-3xl overflow-hidden bg-brand-charcoal text-brand-white p-8 sm:p-12 border border-brand-charcoal">
-        <div className="absolute inset-0 opacity-25 pointer-events-none">
-          <img
-            src={collection.bannerImage}
-            alt={collection.name}
-            className="w-full h-full object-cover"
-          />
-        </div>
-
-        <div className="relative max-w-2xl space-y-3">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-brand-emerald text-brand-white">
-            <Sparkles className="w-3.5 h-3.5" />
-            Curated Collection
-          </span>
-          <h1 className="font-display font-extrabold text-3xl sm:text-5xl text-brand-white">
-            {collection.name}
-          </h1>
-          <p className="text-base text-brand-sage font-medium">
-            {collection.headline}
-          </p>
-          <p className="text-sm text-brand-white/80 leading-relaxed pt-1">
-            {collection.description}
-          </p>
+      <div className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-brand-lavender via-white to-brand-blush p-8 sm:p-12 border border-brand-border shadow-card">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="lg:col-span-7 space-y-3">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-brand-purple text-white">
+              <Sparkles className="w-3.5 h-3.5" />
+              Curated Collection
+            </span>
+            <h1 className="font-display font-extrabold text-3xl sm:text-5xl text-brand-plum">
+              {collection.name}
+            </h1>
+            <p className="text-base text-brand-purple font-semibold">
+              {collection.headline}
+            </p>
+            <p className="text-sm text-brand-muted leading-relaxed pt-1">
+              {collection.description}
+            </p>
+          </div>
+          <div className="lg:col-span-5">
+            <div className="aspect-[16/10] rounded-2xl overflow-hidden border border-brand-border shadow-subtle bg-white">
+              <img
+                src={collection.bannerImage}
+                alt={collection.name}
+                className="w-full h-full object-cover"
+              />
+            </div>
+          </div>
         </div>
       </div>
 

@@ -92,33 +92,34 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center pt-16 md:pt-24 px-4 bg-brand-charcoal/60 backdrop-blur-sm animate-fade-in">
+    <div className="fixed inset-0 z-50 flex items-start justify-center pt-16 md:pt-24 px-4 bg-brand-plum/50 backdrop-blur-sm animate-fade-in">
       <div 
-        className="w-full max-w-2xl bg-brand-white rounded-2xl shadow-modal border border-brand-border overflow-hidden"
+        className="w-full max-w-2xl bg-white rounded-3xl shadow-modal border border-brand-border overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Search Input Bar */}
-        <div className="relative flex items-center px-4 md:px-6 py-4 border-b border-brand-border">
-          <Search className="w-5 h-5 text-brand-charcoal/50 mr-3 shrink-0" />
+        <div className="relative flex items-center px-4 md:px-6 py-4 border-b border-brand-border bg-brand-canvas/40">
+          <Search className="w-5 h-5 text-brand-purple mr-3 shrink-0" />
           <input
             ref={inputRef}
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search SHREORA finds, guides, or categories (e.g. 'desk', 'coffee', 'under 99')..."
-            className="w-full bg-transparent text-brand-charcoal placeholder:text-brand-charcoal/40 text-base md:text-lg focus:outline-none"
+            placeholder="Search SHREORA products, categories, or guides (e.g. 'gadgets', 'tulip', 'under 999')..."
+            className="w-full bg-transparent text-brand-plum placeholder:text-brand-muted/60 text-base md:text-lg focus:outline-none"
           />
           {query && (
             <button
               onClick={() => setQuery('')}
-              className="p-1 rounded-full text-brand-charcoal/40 hover:text-brand-charcoal hover:bg-brand-softgrey transition-colors mr-2"
+              aria-label="Clear search"
+              className="p-1.5 rounded-full text-brand-muted hover:text-brand-plum hover:bg-brand-lavender/50 transition-colors mr-2"
             >
               <X className="w-4 h-4" />
             </button>
           )}
           <button
             onClick={onClose}
-            className="text-xs font-semibold px-2 py-1 rounded bg-brand-softgrey text-brand-charcoal/70 hover:bg-brand-sage transition-colors"
+            className="text-xs font-semibold px-2.5 py-1 rounded-lg bg-brand-lavender/60 text-brand-plum hover:bg-brand-lavender transition-colors"
           >
             ESC
           </button>
@@ -128,15 +129,15 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
         <div className="max-h-[60vh] overflow-y-auto p-4 md:p-6 space-y-6">
           {!trimmed && (
             <div>
-              <p className="text-xs font-bold uppercase tracking-wider text-brand-charcoal/50 mb-3 flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5 text-brand-emerald" /> Popular Searches
+              <p className="text-xs font-bold uppercase tracking-wider text-brand-muted mb-3 flex items-center gap-1.5">
+                <Sparkles className="w-3.5 h-3.5 text-brand-purple" /> Popular Searches
               </p>
               <div className="flex flex-wrap gap-2">
-                {['Desk Mat', 'Monitor Light', 'Rechargeable Frother', 'Under ₹99', 'College Essentials', 'Silent Mouse', 'Travel Cubes'].map((term) => (
+                {['Home & Living', 'Fashion & Accessories', 'Under ₹999', 'Gadgets & Technology', 'Lifestyle', 'Beauty & Personal Care', 'Everyday Essentials'].map((term) => (
                   <button
                     key={term}
                     onClick={() => setQuery(term)}
-                    className="text-sm px-3 py-1.5 rounded-full bg-brand-offwhite border border-brand-border text-brand-charcoal hover:border-brand-emerald hover:text-brand-emerald transition-colors"
+                    className="text-sm px-3.5 py-1.5 rounded-full bg-brand-canvas border border-brand-border text-brand-plum hover:border-brand-purple hover:bg-brand-lavender/40 hover:text-brand-purple transition-all"
                   >
                     {term}
                   </button>

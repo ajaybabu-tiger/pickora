@@ -3,7 +3,7 @@ import Link from 'next/link';
 
 export const metadata = {
   title: 'Privacy Policy — SHREORA',
-  description: 'How SHREORA collects, uses, and safeguards your data in compliance with the DPDP Act 2023. Shop smarter, not harder.',
+  description: 'How SHREORA collects, uses, and safeguards your data in compliance with the DPDP Act 2023. Discover. Choose. Enjoy.',
 };
 
 export default function PrivacyPolicyPage() {

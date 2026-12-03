@@ -1,66 +1,77 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Poppins:wght@500;600;700;800&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --font-inter: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-manrope: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --color-offwhite: #F8F8F5;
-  --color-charcoal: #171A19;
-  --color-emerald: #167A56;
-  --color-sage: #DDE9E1;
-  --color-softgrey: #E9EBE8;
+  --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --color-canvas: #FFF8FC;
+  --color-white: #FFFFFF;
+  --color-lavender: #EADFFD;
+  --color-blush: #F6DCE9;
+  --color-purple: #8B70C9;
+  --color-purple-hover: #7659B5;
+  --color-soft-lavender: #C9B6EE;
+  --color-plum: #30283A;
+  --color-muted: #716B7B;
+  --color-border: #EEE7F3;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
 body {
-  color: #171A19;
-  background-color: #F8F8F5;
-  font-family: var(--font-inter);
+  color: #30283A;
+  background-color: #FFF8FC;
+  font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-manrope);
+  font-family: var(--font-display);
   letter-spacing: -0.02em;
+  color: #30283A;
 }
 
-/* Custom scrollbar */
+/* Custom pastel scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #F8F8F5;
+  background: #FFF8FC;
 }
 ::-webkit-scrollbar-thumb {
-  background: #DDE9E1;
-  border-radius: 4px;
+  background: #C9B6EE;
+  border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #167A56;
+  background: #8B70C9;
 }
 
-/* Editorial selection */
+/* Text selection */
 ::selection {
-  background-color: #DDE9E1;
-  color: #171A19;
+  background-color: #EADFFD;
+  color: #30283A;
 }
 
-/* Interactive focus ring */
+/* Accessible focus ring */
 :focus-visible {
-  outline: 2px solid #167A56;
+  outline: 2px solid #8B70C9;
   outline-offset: 2px;
 }
 
-/* Image reveal animation */
-@keyframes subtleFadeIn {
+/* Lightweight entrance animations */
+@keyframes fadeInUp {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(14px);
   }
   to {
     opacity: 1;
@@ -68,21 +79,33 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
-.animate-fade-in {
-  animation: subtleFadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-/* Badge pulse */
-@keyframes softPulse {
+@keyframes floatSlow {
   0%, 100% {
-    opacity: 1;
+    transform: translateY(0px);
   }
   50% {
-    opacity: 0.7;
+    transform: translateY(-7px);
   }
 }
 
-.pulse-indicator {
-  animation: softPulse 2s ease-in-out infinite;
+.animate-fade-in {
+  animation: fadeInUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+/* Respect reduced motion accessibility preference */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

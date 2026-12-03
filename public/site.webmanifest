@@ -1,11 +1,11 @@
 {
   "name": "SHREORA",
   "short_name": "SHREORA",
-  "description": "Shop smarter, not harder. Curated product discovery, gadgets, fashion, and everyday finds.",
+  "description": "Discover. Choose. Enjoy. Curated product discovery for gadgets, fashion, home essentials, lifestyle, beauty, and everyday finds.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#F8F8F5",
-  "theme_color": "#167A56",
+  "background_color": "#FFF8FC",
+  "theme_color": "#8B70C9",
   "icons": [
     {
       "src": "/assets/brand/icon-192.png",

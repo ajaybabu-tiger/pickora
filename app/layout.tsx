@@ -4,12 +4,14 @@ import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 import { CompareDrawer } from '@/components/CompareDrawer';
 
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://shreora.in';
+
 export const metadata: Metadata = {
-  title: 'SHREORA — Shop smarter, not harder.',
-  description: 'A curated product discovery destination for modern shoppers. Discover smart gadgets, fashion, home essentials, lifestyle products and useful everyday finds.',
-  keywords: ['shreora', 'product discovery', 'smart gadgets india', 'desk accessories', 'under 99 finds', 'home essentials', 'everyday finds'],
+  title: 'SHREORA — Discover. Choose. Enjoy.',
+  description: 'Explore handpicked gadgets, fashion, home essentials, lifestyle products and everyday finds that make life better.',
+  keywords: ['shreora', 'product discovery', 'gadgets', 'fashion', 'home essentials', 'lifestyle finds', 'under 999 finds'],
   authors: [{ name: 'SHREORA Editorial Team' }],
-  metadataBase: new URL('https://shreora.in'),
+  metadataBase: new URL(SITE_URL),
   manifest: '/site.webmanifest',
   icons: {
     icon: [
@@ -23,17 +25,17 @@ export const metadata: Metadata = {
     ],
   },
   openGraph: {
-    title: 'SHREORA — Shop smarter, not harder.',
-    description: 'Discover products that make everyday life smarter, simpler and more interesting.',
-    url: 'https://shreora.in',
+    title: 'SHREORA — Discover. Choose. Enjoy.',
+    description: 'Explore handpicked gadgets, lifestyle essentials and everyday finds that make life better.',
+    url: SITE_URL,
     siteName: 'SHREORA',
     locale: 'en_IN',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'SHREORA — Shop smarter, not harder.',
-    description: 'Discover products that make everyday life smarter, simpler and more interesting.',
+    title: 'SHREORA — Discover. Choose. Enjoy.',
+    description: 'Explore handpicked gadgets, lifestyle essentials and everyday finds that make life better.',
   },
   robots: {
     index: true,
@@ -58,17 +60,17 @@ export default function RootLayout({
               '@context': 'https://schema.org',
               '@type': 'WebSite',
               name: 'SHREORA',
-              url: 'https://shreora.in',
+              url: SITE_URL,
               potentialAction: {
                 '@type': 'SearchAction',
-                target: 'https://shreora.in/finds?q={search_term_string}',
+                target: `${SITE_URL}/finds?q={search_term_string}`,
                 'query-input': 'required name=search_term_string',
               },
             }),
           }}
         />
       </head>
-      <body className="min-h-screen flex flex-col bg-brand-offwhite text-brand-charcoal selection:bg-brand-sage selection:text-brand-charcoal">
+      <body className="min-h-screen flex flex-col bg-brand-canvas text-brand-plum selection:bg-brand-lavender selection:text-brand-plum">
         <Navbar />
         <main className="flex-1">
           {children}

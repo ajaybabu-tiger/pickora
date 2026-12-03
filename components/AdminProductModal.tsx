@@ -132,7 +132,7 @@ export function AdminProductModal({
     setForm((prev) => ({
       ...prev,
       price: numeric,
-      under999: raw !== '' && !Number.isNaN(numeric) ? numeric <= 99 : prev.under999,
+      under999: raw !== '' && !Number.isNaN(numeric) ? numeric <= 999 : prev.under999,
     }));
   };
 
@@ -489,9 +489,9 @@ export function AdminProductModal({
                       Editor&apos;s Pick
                     </span>
                   )}
-                  {(form.under999 || (Number(form.price) > 0 && Number(form.price) <= 99)) && (
+                  {(form.under999 || (Number(form.price) > 0 && Number(form.price) <= 999)) && (
                     <span className="px-2 py-0.5 rounded-full bg-brand-emerald text-brand-white font-bold uppercase text-[10px]">
-                      Under ₹99
+                      Under ₹999
                     </span>
                   )}
                 </div>
@@ -653,6 +653,9 @@ export function AdminProductModal({
                       {c.name}
                     </option>
                   ))}
+                  {form.category && !categories.some((c) => c.name === form.category) && (
+                    <option value={form.category}>{form.category}</option>
+                  )}
                 </select>
                 <span className="text-[10px] text-brand-charcoal/50 mt-1 block font-mono">
                   category_slug: {resolveCategorySlug(form.category)}
@@ -1157,7 +1160,7 @@ export function AdminProductModal({
                     ['published', 'Published'],
                     ['featured', 'Featured'],
                     ['trending', 'Trending'],
-                    ['under999', 'Under ₹99'],
+                    ['under999', 'Under ₹999'],
                     ['editorsPick', "Editor's Pick"],
                     ['newArrival', 'New Arrival'],
                   ] as const

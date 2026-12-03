@@ -4,93 +4,91 @@ import { ShieldCheck } from 'lucide-react';
 
 export const metadata = {
   title: 'Editorial Policy — SHREORA',
-  description: 'How SHREORA selects, verifies, tests, and evaluates products for Indian consumers. Shop smarter, not harder.',
+  description: 'How SHREORA curates, organizes, verifies pricing, and presents product discoveries transparently. Discover. Choose. Enjoy.',
 };
 
 export default function EditorialPolicyPage() {
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
-      <div className="border-b border-brand-border pb-8">
-        <span className="text-xs font-bold uppercase tracking-wider text-brand-emerald flex items-center gap-1.5">
+      <div className="rounded-3xl bg-gradient-to-r from-brand-lavender/80 via-white to-brand-blush/70 border border-brand-border p-8 shadow-subtle">
+        <span className="text-xs font-bold uppercase tracking-wider text-brand-purple flex items-center gap-1.5">
           <ShieldCheck className="w-4 h-4" />
-          Integrity &amp; Standards
+          Integrity &amp; Transparency
         </span>
-        <h1 className="font-display font-extrabold text-3xl sm:text-5xl text-brand-charcoal mt-1">
-          Editorial &amp; Testing Policy
+        <h1 className="font-display font-extrabold text-3xl sm:text-5xl text-brand-plum mt-1">
+          Editorial Policy
         </h1>
-        <p className="text-base text-brand-charcoal/70 mt-2">
-          Last revised: November 2026. SHREORA operates under strict guidelines of transparency, independence, and consumer advocacy.
+        <p className="text-base text-brand-muted mt-2">
+          SHREORA operates on principles of honest curation, clear affiliate disclosure, and accurate product presentation.
         </p>
       </div>
 
-      <div className="space-y-8 text-sm text-brand-charcoal/85 leading-relaxed">
+      <div className="space-y-8 text-sm text-brand-plum/85 leading-relaxed">
         <section className="space-y-3">
-          <h2 className="font-display font-bold text-2xl text-brand-charcoal">
-            1. Core Editorial Philosophy
+          <h2 className="font-display font-bold text-2xl text-brand-plum">
+            1. Selection Standards
           </h2>
           <p>
-            SHREORA was created to counter the growing volume of deceptive affiliate roundups and algorithmic product lists. Our editorial recommendations are chosen exclusively based on real-world utility, durable build quality, and honest price-to-performance value.
+            Products featured on SHREORA are curated based on everyday usefulness, aesthetic appeal, clear product specifications, and price accessibility across trusted Indian online storefronts.
           </p>
         </section>
 
         <section className="space-y-3">
-          <h2 className="font-display font-bold text-2xl text-brand-charcoal">
-            2. The 4-Stage Product Evaluation Process
+          <h2 className="font-display font-bold text-2xl text-brand-plum">
+            2. Accuracy &amp; Honest Presentation
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-            <div className="p-5 rounded-2xl bg-brand-white border border-brand-border">
-              <h3 className="font-bold text-brand-charcoal text-xs uppercase tracking-wider mb-1 text-brand-emerald">
-                Stage 1: Problem-Solving Utility
+            <div className="p-5 rounded-2xl bg-white border border-brand-border shadow-subtle">
+              <h3 className="font-bold text-xs uppercase tracking-wider mb-1 text-brand-purple">
+                No Fabricated Ratings
               </h3>
-              <p className="text-xs text-brand-charcoal/70">
-                Does this product eliminate a recurring friction point? If an item is merely aesthetic or gimmicky without practical longevity, it is disqualified.
+              <p className="text-xs text-brand-muted">
+                Star ratings, review counts, and original prices are displayed only when recorded and verified from merchant listings.
               </p>
             </div>
 
-            <div className="p-5 rounded-2xl bg-brand-white border border-brand-border">
-              <h3 className="font-bold text-brand-charcoal text-xs uppercase tracking-wider mb-1 text-brand-emerald">
-                Stage 2: Material &amp; Construction Audit
+            <div className="p-5 rounded-2xl bg-white border border-brand-border shadow-subtle">
+              <h3 className="font-bold text-xs uppercase tracking-wider mb-1 text-brand-purple">
+                No Exaggerated Testing Claims
               </h3>
-              <p className="text-xs text-brand-charcoal/70">
-                We inspect hinge durability, cable strain relief, food-grade certifications (where applicable), and long-term wear resistance.
+              <p className="text-xs text-brand-muted">
+                SHREORA curates and evaluates product information transparently without falsely claiming hands-on laboratory testing unless explicitly stated.
               </p>
             </div>
 
-            <div className="p-5 rounded-2xl bg-brand-white border border-brand-border">
-              <h3 className="font-bold text-brand-charcoal text-xs uppercase tracking-wider mb-1 text-brand-emerald">
-                Stage 3: Indian Market Pricing Check
+            <div className="p-5 rounded-2xl bg-white border border-brand-border shadow-subtle">
+              <h3 className="font-bold text-xs uppercase tracking-wider mb-1 text-brand-purple">
+                Balanced Context
               </h3>
-              <p className="text-xs text-brand-charcoal/70">
-                Prices in India often fluctuate wildly. We track historical pricing data to verify whether a discount is authentic or manufactured before featuring.
+              <p className="text-xs text-brand-muted">
+                Where helpful, listings highlight both advantages and practical considerations so visitors can make informed decisions.
               </p>
             </div>
 
-            <div className="p-5 rounded-2xl bg-brand-white border border-brand-border">
-              <h3 className="font-bold text-brand-charcoal text-xs uppercase tracking-wider mb-1 text-brand-emerald">
-                Stage 4: Mandatory Trade-Offs (Cons)
+            <div className="p-5 rounded-2xl bg-white border border-brand-border shadow-subtle">
+              <h3 className="font-bold text-xs uppercase tracking-wider mb-1 text-brand-purple">
+                Clear Disclosures
               </h3>
-              <p className="text-xs text-brand-charcoal/70">
-                Every single product has limitations. Our editorial rule requires documenting genuine disadvantages and who should NOT buy the product.
+              <p className="text-xs text-brand-muted">
+                Affiliate relationships never compromise our selection criteria, and outbound shopping links are marked clearly.
               </p>
             </div>
           </div>
         </section>
 
         <section className="space-y-3">
-          <h2 className="font-display font-bold text-2xl text-brand-charcoal">
-            3. Strict Anti-Pay-for-Play Guarantee
+          <h2 className="font-display font-bold text-2xl text-brand-plum">
+            3. Corrections &amp; Updates
           </h2>
           <p>
-            Brands and manufacturers cannot buy editorial coverage on SHREORA. We do not accept sponsored product placements, paid positive reviews, or requests to modify our honest assessment of a product&apos;s drawbacks.
-          </p>
-        </section>
-
-        <section className="space-y-3">
-          <h2 className="font-display font-bold text-2xl text-brand-charcoal">
-            4. Corrections &amp; Price Updates
-          </h2>
-          <p>
-            Because online merchant pricing and stock change continuously, we re-verify product links periodically. If you notice a price discrepancy or discontinued item, please notify our team at <a href="mailto:editor@shreora.in" className="text-brand-emerald underline">editor@shreora.in</a> and we will verify within 48 hours.
+            Online prices and merchant stock change frequently. If you spot outdated pricing or an unavailable item, please reach out via our{' '}
+            <Link href="/contact" className="text-brand-purple underline font-semibold">
+              Contact page
+            </Link>{' '}
+            or email{' '}
+            <a href="mailto:editor@shreora.in" className="text-brand-purple underline font-semibold">
+              editor@shreora.in
+            </a>.
           </p>
         </section>
       </div>

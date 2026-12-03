@@ -2,7 +2,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { Product, GuideArticle, Category, Collection, StoreName } from '@/data/types';
 import { PRODUCTS } from '@/data/products';
 import { GUIDES } from '@/data/guides';
-import { CATEGORIES } from '@/data/categories';
+import { CATEGORIES, LEGACY_CATEGORIES } from '@/data/categories';
 import { COLLECTIONS } from '@/data/collections';
 import { slugify } from '@/lib/utils';
 import {
@@ -35,7 +35,8 @@ function normalizeStore(store: unknown): StoreName {
 }
 
 export function resolveCategorySlug(category: string, providedSlug?: string): string {
-  const matched = CATEGORIES.find(
+  const allCats = [...CATEGORIES, ...LEGACY_CATEGORIES];
+  const matched = allCats.find(
     (c) => c.name.toLowerCase() === category.trim().toLowerCase() || c.slug === providedSlug
   );
   if (matched) return matched.slug;
@@ -515,7 +516,7 @@ export const categoryService = {
     return CATEGORIES;
   },
   getBySlug(slug: string): Category | null {
-    return CATEGORIES.find((c) => c.slug === slug) || null;
+    return [...CATEGORIES, ...LEGACY_CATEGORIES].find((c) => c.slug === slug) || null;
   },
 };
 
@@ -524,6 +525,9 @@ export const collectionService = {
     return COLLECTIONS;
   },
   getBySlug(slug: string): Collection | null {
+    if (slug === 'under-99' || slug === 'under-999') {
+      return COLLECTIONS.find((c) => c.slug === 'under-999' || c.slug === 'under-99') || null;
+    }
     return COLLECTIONS.find((c) => c.slug === slug) || null;
   },
 };

@@ -40,7 +40,7 @@ export default function ContactPage() {
           Contact SHREORA
         </h1>
         <p className="text-base text-brand-charcoal/70 mt-2">
-          Shop smarter, not harder. Have a product recommendation, spotted a broken link, or have an editorial question? We read every message.
+          Discover. Choose. Enjoy. Have a product recommendation, spotted a broken link, or have an editorial question? We read every message.
         </p>
       </div>
 

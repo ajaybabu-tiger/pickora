@@ -4,7 +4,7 @@ import { ShieldCheck, Info, Check } from 'lucide-react';
 
 export const metadata = {
   title: 'Affiliate Disclosure — SHREORA',
-  description: 'Full disclosure regarding affiliate links and commissions, in compliance with ASCI and FTC regulations. Shop smarter, not harder.',
+  description: 'Full disclosure regarding affiliate links and commissions, in compliance with ASCI and FTC regulations. Discover. Choose. Enjoy.',
 };
 
 export default function AffiliateDisclosurePage() {

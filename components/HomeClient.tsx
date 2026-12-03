@@ -6,19 +6,25 @@ import {
   ArrowRight,
   Sparkles,
   TrendingUp,
-  ShieldCheck,
-  ChevronRight,
-  BookOpen,
-  Filter,
   Check,
   ExternalLink,
+  BookOpen,
   Zap,
+  ShieldCheck,
+  Laptop,
+  ShoppingBag,
+  Home,
+  Compass,
+  Heart,
+  Package,
+  Clock,
 } from 'lucide-react';
 import { Product, Category, GuideArticle } from '@/data/types';
+import { formatINR } from '@/lib/utils';
 import { ProductCard } from '@/components/ProductCard';
 import { NewsletterBox } from '@/components/NewsletterBox';
 import { AdSenseSlot } from '@/components/AdSenseSlot';
-import { formatINR } from '@/lib/utils';
+import { RevealOnScroll } from '@/components/RevealOnScroll';
 
 interface HomeClientProps {
   initialProducts: Product[];
@@ -26,694 +32,753 @@ interface HomeClientProps {
   guides: GuideArticle[];
 }
 
+const CATEGORY_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
+  'tech-gadgets': Laptop,
+  'fashion-accessories': ShoppingBag,
+  'home-living': Home,
+  lifestyle: Compass,
+  'beauty-personal-care': Heart,
+  'everyday-essentials': Package,
+};
+
+const CATEGORY_PASTELS = [
+  'bg-brand-lavender/65',
+  'bg-brand-blush/70',
+  'bg-white',
+  'bg-brand-lavender/45',
+  'bg-brand-blush/55',
+  'bg-white',
+];
+
 export function HomeClient({ initialProducts, categories, guides }: HomeClientProps) {
-  // Discovery Feed state
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
-  const [selectedBadge, setSelectedBadge] = useState<'all' | 'featured' | 'new'>('all');
-  const [priceFilter, setPriceFilter] = useState<'all' | 'under500' | 'under1000' | 'above1000'>('all');
+  const [priceFilter, setPriceFilter] = useState<'all' | 'under500' | 'under999' | 'above999'>('all');
+  const [selectedBadge, setSelectedBadge] = useState<'all' | 'trending' | 'editors-pick' | 'new'>('all');
 
-  const heroProduct = initialProducts.find(p => p.featured) || initialProducts[0];
+  const heroPrimary = initialProducts.find((p) => p.featured) || initialProducts[0];
+  const heroSecondary = initialProducts.filter((p) => p.id !== heroPrimary?.id).slice(0, 2);
 
-  // Filter products for Featured, Trending, Under ₹99, Editor's Picks, New Arrivals
-  const featuredProducts = initialProducts.filter(p => p.featured).slice(0, 4);
-  const trendingProducts = initialProducts.filter(p => p.trending).slice(0, 4);
-  const allUnder99 = initialProducts.filter(p => p.under999 || p.price <= 99);
-  const under99Products = allUnder99.slice(0, 4);
-  const editorsPicks = initialProducts.filter(p => p.editorsPick).slice(0, 3);
-  const newArrivals = initialProducts.filter(p => p.newArrival).slice(0, 4);
+  const trendingProducts = initialProducts.filter((p) => p.trending).slice(0, 4);
+  const editorsPicks = initialProducts.filter((p) => p.editorsPick).slice(0, 3);
+  const newArrivals = initialProducts.filter((p) => p.newArrival).slice(0, 4);
+  const allUnder999 = initialProducts.filter((p) => p.under999 || p.price <= 999);
+  const under999Products = allUnder999.slice(0, 4);
+  const recentlyAdded = [...initialProducts]
+    .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
+    .slice(0, 4);
 
-  // Filter products for Dynamic Discovery Feed
-  const filteredDiscovery = initialProducts.filter(p => {
-    if (selectedCategory !== 'all' && p.categorySlug !== selectedCategory) {
-      return false;
-    }
-    if (selectedBadge === 'featured' && !p.featured) return false;
+  const filteredDiscovery = initialProducts.filter((p) => {
+    if (selectedCategory !== 'all' && p.categorySlug !== selectedCategory) return false;
+    if (selectedBadge === 'trending' && !p.trending) return false;
+    if (selectedBadge === 'editors-pick' && !p.editorsPick) return false;
     if (selectedBadge === 'new' && !p.newArrival) return false;
     if (priceFilter === 'under500' && p.price > 500) return false;
-    if (priceFilter === 'under1000' && (p.price <= 500 || p.price > 1000)) return false;
-    if (priceFilter === 'above1000' && p.price <= 1000) return false;
+    if (priceFilter === 'under999' && p.price > 999) return false;
+    if (priceFilter === 'above999' && p.price <= 999) return false;
     return true;
   });
 
   return (
     <div className="space-y-16 md:space-y-24 pb-16">
       {/* ========================================================
-          SECTION A: HERO EXPERIENCE
-          Editorial asymmetric composition with live discoveries
+          SECTION A: HERO EXPERIENCE (Dreamy Lavender + Blush Pink)
       ======================================================== */}
-      <section className="relative pt-6 md:pt-12 overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+      <section className="relative overflow-hidden bg-gradient-to-br from-brand-lavender via-brand-canvas to-brand-blush border-b border-brand-border">
+        {/* Subtle Decorative Pastel Orbs */}
+        <div
+          aria-hidden="true"
+          className="absolute -top-24 -left-24 w-72 h-72 rounded-full bg-brand-softLavender/35 blur-3xl pointer-events-none animate-float-slow"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute -bottom-24 right-0 w-80 h-80 rounded-full bg-brand-blush/80 blur-3xl pointer-events-none"
+        />
+
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* Left Narrative Column */}
-            <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-sage/80 border border-brand-emerald/20 text-brand-charcoal text-xs font-semibold">
-                <Sparkles className="w-3.5 h-3.5 text-brand-emerald" />
-                <span>SHREORA — Shop smarter, not harder</span>
+            <div className="lg:col-span-7 space-y-6 animate-fade-in">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/85 backdrop-blur-sm border border-brand-softLavender/60 text-brand-plum text-xs font-semibold shadow-subtle">
+                <Sparkles className="w-3.5 h-3.5 text-brand-purple" />
+                <span>SHREORA — Discover. Choose. Enjoy.</span>
               </div>
 
-              <h1 className="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl text-brand-charcoal tracking-tight leading-[1.08]">
-                Find Something <br />
-                <span className="text-brand-emerald italic font-serif">Better.</span>
+              <h1 className="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl text-brand-plum tracking-tight leading-[1.1]">
+                Discover Products <br className="hidden sm:block" />
+                You&apos;ll{' '}
+                <span className="text-brand-purple">Love.</span>
               </h1>
 
-              <p className="text-base sm:text-lg text-brand-charcoal/70 leading-relaxed max-w-xl">
-                Discover products that make everyday life smarter, simpler and more interesting. Zero algorithmic junk, zero fake discounts — only curated items worth knowing about.
+              <p className="text-base sm:text-lg text-brand-muted leading-relaxed max-w-xl">
+                Explore handpicked gadgets, lifestyle essentials and everyday finds that make life better.
               </p>
 
               <div className="flex flex-wrap items-center gap-3 pt-2">
                 <Link
                   href="/finds"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-brand-charcoal text-brand-white font-semibold text-sm hover:bg-brand-emerald transition-colors shadow-card"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-brand-purple text-white font-semibold text-sm hover:bg-brand-purpleHover transition-all shadow-card hover:-translate-y-0.5"
                 >
-                  <span>Explore the Finds</span>
+                  <span>Explore Discoveries</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
 
-                <a
-                  href="#trending"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-brand-softgrey text-brand-charcoal font-semibold text-sm hover:bg-brand-sage transition-colors border border-brand-border"
+                <Link
+                  href="/categories"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white/90 text-brand-plum font-semibold text-sm hover:bg-white border border-brand-softLavender transition-all shadow-subtle"
                 >
-                  <span>See What&apos;s Trending</span>
-                  <TrendingUp className="w-4 h-4 text-brand-emerald" />
-                </a>
+                  <span>Browse Categories</span>
+                </Link>
               </div>
 
-              {/* Trust Indicators */}
-              <div className="grid grid-cols-3 gap-4 pt-6 border-t border-brand-border/80">
+              <div className="grid grid-cols-3 gap-4 pt-6 border-t border-brand-plum/10 max-w-lg">
                 <div>
-                  <p className="font-display font-extrabold text-xl text-brand-charcoal">100%</p>
-                  <p className="text-xs text-brand-charcoal/60 mt-0.5">Editor Tested</p>
+                  <p className="font-display font-bold text-lg sm:text-xl text-brand-plum">Curated</p>
+                  <p className="text-xs text-brand-muted mt-0.5">Handpicked Finds</p>
                 </div>
                 <div>
-                  <p className="font-display font-extrabold text-xl text-brand-charcoal">₹ INR</p>
-                  <p className="text-xs text-brand-charcoal/60 mt-0.5">Verified Pricing</p>
+                  <p className="font-display font-bold text-lg sm:text-xl text-brand-plum">₹ INR</p>
+                  <p className="text-xs text-brand-muted mt-0.5">Verified Pricing</p>
                 </div>
                 <div>
-                  <p className="font-display font-extrabold text-xl text-brand-charcoal">Zero</p>
-                  <p className="text-xs text-brand-charcoal/60 mt-0.5">Sponsored Reviews</p>
+                  <p className="font-display font-bold text-lg sm:text-xl text-brand-plum">Honest</p>
+                  <p className="text-xs text-brand-muted mt-0.5">Clear Disclosures</p>
                 </div>
               </div>
             </div>
 
-            {/* Right Asymmetric Composition Column */}
-            <div className="lg:col-span-5 relative">
-              <div className="relative mx-auto max-w-md lg:max-w-none">
-                {heroProduct ? (
-                  <div className="relative rounded-3xl overflow-hidden bg-brand-white border border-brand-border shadow-cardHover group">
-                    <div className="relative aspect-[4/3] overflow-hidden bg-brand-softgrey">
+            {/* Right Product Collage */}
+            <div className="lg:col-span-5 relative animate-fade-in">
+              {heroPrimary ? (
+                <div className="space-y-4">
+                  <div className="relative rounded-3xl overflow-hidden bg-white border border-brand-border shadow-cardHover group">
+                    <div className="relative aspect-[4/3] overflow-hidden bg-brand-canvas">
                       <img
-                        src={heroProduct.thumbnail}
-                        alt={heroProduct.name}
+                        src={heroPrimary.thumbnail}
+                        alt={heroPrimary.name}
                         className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                       />
                       <div className="absolute top-4 left-4">
-                        <span className="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-brand-charcoal text-brand-white">
-                          Discovery of the Week
+                        <span className="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-brand-plum text-white shadow-subtle">
+                          Spotlight Find
                         </span>
                       </div>
-                      <div className="absolute bottom-4 right-4 bg-brand-white/90 backdrop-blur-md px-3 py-1.5 rounded-xl border border-brand-border text-xs font-bold text-brand-charcoal">
-                        {formatINR(heroProduct.price)}
+                      <div className="absolute bottom-4 right-4 bg-white/95 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-brand-border text-xs font-bold text-brand-plum shadow-subtle">
+                        {formatINR(heroPrimary.price)}
                       </div>
                     </div>
 
-                    <div className="p-6">
-                      <div className="text-xs text-brand-charcoal/60 font-medium">
-                        {heroProduct.category}
+                    <div className="p-5 sm:p-6">
+                      <div className="text-xs text-brand-purple font-semibold">
+                        {heroPrimary.category}
                       </div>
-                      <Link href={`/finds/${heroProduct.slug}`}>
-                        <h3 className="font-display font-bold text-lg text-brand-charcoal hover:text-brand-emerald transition-colors mt-1">
-                          {heroProduct.name}
-                        </h3>
+                      <Link href={`/finds/${heroPrimary.slug}`}>
+                        <h2 className="font-display font-bold text-lg text-brand-plum hover:text-brand-purple transition-colors mt-1 line-clamp-1">
+                          {heroPrimary.name}
+                        </h2>
                       </Link>
-                      <p className="text-xs text-brand-charcoal/70 mt-2 line-clamp-2 leading-relaxed">
-                        {heroProduct.tagline}
-                      </p>
-                      <div className="mt-4 pt-4 border-t border-brand-border flex items-center justify-between">
-                        <span className="text-xs text-brand-emerald font-semibold inline-flex items-center gap-1">
-                          <ShieldCheck className="w-3.5 h-3.5" /> Verified {heroProduct.store} Find
+                      {heroPrimary.tagline && (
+                        <p className="text-xs text-brand-muted mt-1.5 line-clamp-2 leading-relaxed">
+                          {heroPrimary.tagline}
+                        </p>
+                      )}
+                      <div className="mt-4 pt-3.5 border-t border-brand-border flex items-center justify-between">
+                        <span className="text-xs text-brand-muted font-medium inline-flex items-center gap-1.5">
+                          <ShieldCheck className="w-3.5 h-3.5 text-brand-purple" />
+                          {heroPrimary.store}
                         </span>
                         <Link
-                          href={`/finds/${heroProduct.slug}`}
-                          className="text-xs font-bold text-brand-charcoal hover:text-brand-emerald inline-flex items-center gap-1"
+                          href={`/finds/${heroPrimary.slug}`}
+                          className="text-xs font-bold text-brand-purple hover:text-brand-purpleHover inline-flex items-center gap-1"
                         >
-                          Explore <ChevronRight className="w-3.5 h-3.5" />
+                          View Find <ArrowRight className="w-3.5 h-3.5" />
                         </Link>
                       </div>
                     </div>
                   </div>
-                ) : (
-                  <div className="rounded-3xl bg-brand-white border border-brand-border shadow-card p-8 text-center space-y-3">
-                    <Sparkles className="w-8 h-8 text-brand-emerald mx-auto" />
-                    <h3 className="font-display font-bold text-lg text-brand-charcoal">
-                      Curated Finds Coming Soon
-                    </h3>
-                    <p className="text-xs text-brand-charcoal/60 leading-relaxed">
-                      Publish products from the Admin Dashboard to showcase them here immediately.
-                    </p>
-                    <Link
-                      href="/admin"
-                      className="inline-flex items-center gap-1 text-xs font-bold text-brand-emerald hover:underline"
-                    >
-                      Open Admin Portal <ChevronRight className="w-3.5 h-3.5" />
-                    </Link>
-                  </div>
-                )}
 
-                {/* Overlapping Floating Micro-Badge */}
-                <div className="absolute -bottom-6 -left-4 sm:-left-6 bg-brand-white p-3.5 rounded-2xl shadow-modal border border-brand-border flex items-center gap-3 max-w-[240px] animate-fade-in">
-                  <div className="w-10 h-10 rounded-xl bg-brand-emerald/10 text-brand-emerald flex items-center justify-center font-bold text-base shrink-0">
-                    ₹
-                  </div>
-                  <div>
-                    <p className="text-xs font-bold text-brand-charcoal">Under ₹99 Picks</p>
-                    <p className="text-[11px] text-brand-charcoal/60">
-                      {allUnder99.length} verified {allUnder99.length === 1 ? 'item' : 'items'}
-                    </p>
-                  </div>
+                  {heroSecondary.length > 0 && (
+                    <div className="grid grid-cols-2 gap-3">
+                      {heroSecondary.map((item) => (
+                        <Link
+                          key={item.id}
+                          href={`/finds/${item.slug}`}
+                          className="flex items-center gap-3 p-2.5 rounded-2xl bg-white/90 backdrop-blur-sm border border-brand-border shadow-subtle hover:shadow-card hover:border-brand-softLavender transition-all group"
+                        >
+                          <img
+                            src={item.thumbnail}
+                            alt={item.name}
+                            className="w-12 h-12 rounded-xl object-cover bg-brand-canvas shrink-0"
+                          />
+                          <div className="min-w-0">
+                            <p className="text-xs font-bold text-brand-plum group-hover:text-brand-purple truncate">
+                              {item.name}
+                            </p>
+                            <p className="text-[11px] font-semibold text-brand-purple mt-0.5">
+                              {formatINR(item.price)}
+                            </p>
+                          </div>
+                        </Link>
+                      ))}
+                    </div>
+                  )}
                 </div>
-              </div>
+              ) : (
+                <div className="rounded-3xl bg-white border border-brand-border shadow-card p-8 text-center space-y-3">
+                  <Sparkles className="w-8 h-8 text-brand-purple mx-auto" />
+                  <h2 className="font-display font-bold text-lg text-brand-plum">
+                    Curated Finds Coming Soon
+                  </h2>
+                  <p className="text-xs text-brand-muted leading-relaxed">
+                    Publish products from the Admin Dashboard to showcase them here immediately.
+                  </p>
+                </div>
+              )}
             </div>
           </div>
         </div>
       </section>
 
       {/* ========================================================
-          SECTION B: TRENDING NOW
-          "What's Catching Attention"
+          SECTION B: EXPLORE CATEGORIES (6 Official Categories)
       ======================================================== */}
-      <section id="trending" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-24">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
-          <div>
-            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-emerald mb-1">
-              <TrendingUp className="w-4 h-4" />
-              <span>Trending Now</span>
-            </div>
-            <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-brand-charcoal">
-              What&apos;s Catching Attention
-            </h2>
-          </div>
-          <Link
-            href="/finds?filter=trending"
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-charcoal hover:text-brand-emerald transition-colors"
-          >
-            <span>See All Trending</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
-
-        {trendingProducts.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {trendingProducts.map((product) => (
-              <ProductCard key={product.id} product={product} />
-            ))}
-          </div>
-        ) : (
-          <div className="text-center py-10 bg-brand-white rounded-2xl border border-brand-border text-xs text-brand-charcoal/60">
-            No trending products published yet.
-          </div>
-        )}
-      </section>
-
-      {/* Featured Products */}
-      {featuredProducts.length > 0 && (
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+      <RevealOnScroll>
+        <section id="categories" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-24">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
             <div>
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-emerald mb-1">
-                <Sparkles className="w-4 h-4" />
-                <span>Featured Finds</span>
-              </div>
-              <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-brand-charcoal">
-                Spotlight Selections
+              <span className="text-xs font-bold uppercase tracking-wider text-brand-purple">
+                Curated Categories
+              </span>
+              <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-brand-plum mt-1">
+                Explore by Interest
               </h2>
+              <p className="text-sm text-brand-muted mt-1 max-w-xl">
+                Browse thoughtfully organized categories across gadgets, fashion, home essentials, and lifestyle picks.
+              </p>
             </div>
             <Link
-              href="/finds?filter=featured"
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-charcoal hover:text-brand-emerald transition-colors"
+              href="/categories"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-purple hover:text-brand-purpleHover transition-colors"
             >
-              <span>See All Featured</span>
+              <span>All Categories</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {featuredProducts.map((product) => (
-              <ProductCard key={product.id} product={product} />
-            ))}
-          </div>
-        </section>
-      )}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {categories.map((category, idx) => {
+              const liveCount = initialProducts.filter((p) => p.categorySlug === category.slug).length;
+              const Icon = CATEGORY_ICONS[category.slug] || Sparkles;
+              const cardBg = CATEGORY_PASTELS[idx % CATEGORY_PASTELS.length];
 
-      {/* ========================================================
-          SECTION C: EXPLORE CATEGORIES (All 8 Categories)
-      ======================================================== */}
-      <section className="bg-brand-softgrey/50 py-16 border-y border-brand-border">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-12">
-            <span className="text-xs font-bold uppercase tracking-wider text-brand-emerald">
-              Curated Taxonomy
-            </span>
-            <h2 className="font-display font-extrabold text-3xl text-brand-charcoal mt-1">
-              Explore by Category
-            </h2>
-            <p className="text-sm text-brand-charcoal/70 mt-2">
-              Browse through dedicated aisles of tested, purpose-driven products.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {categories.map((category) => {
-              const liveCount = initialProducts.filter(p => p.categorySlug === category.slug).length;
               return (
                 <Link
                   key={category.id}
                   href={`/categories/${category.slug}`}
-                  className="group relative rounded-2xl overflow-hidden bg-brand-white border border-brand-border shadow-subtle hover:shadow-cardHover transition-all flex flex-col"
+                  className={`group rounded-3xl ${cardBg} border border-brand-border overflow-hidden shadow-subtle hover:shadow-cardHover hover:-translate-y-1 transition-all duration-300 flex flex-col`}
                 >
-                  <div className="relative aspect-[16/10] overflow-hidden bg-brand-softgrey">
+                  <div className="relative aspect-[16/9] overflow-hidden bg-white">
                     <img
                       src={category.image}
                       alt={category.name}
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                       loading="lazy"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-brand-charcoal/80 via-transparent to-transparent opacity-80" />
-                    <div className="absolute bottom-3 left-3 right-3 text-brand-white">
-                      <h3 className="font-display font-bold text-base leading-snug">
+                    <div className="absolute inset-0 bg-gradient-to-t from-brand-plum/70 via-brand-plum/10 to-transparent" />
+                    <div className="absolute top-3 left-3 w-9 h-9 rounded-xl bg-white/95 backdrop-blur-sm flex items-center justify-center text-brand-purple shadow-subtle">
+                      <Icon className="w-4 h-4" />
+                    </div>
+                    <div className="absolute bottom-3 left-4 right-4">
+                      <h3 className="font-display font-bold text-lg text-white leading-snug">
                         {category.name}
                       </h3>
                     </div>
                   </div>
 
-                  <div className="p-4 flex-1 flex flex-col justify-between">
-                    <p className="text-xs text-brand-charcoal/70 line-clamp-2 leading-relaxed">
+                  <div className="p-5 flex-1 flex flex-col justify-between">
+                    <p className="text-xs text-brand-muted line-clamp-2 leading-relaxed">
                       {category.description}
                     </p>
-                    <div className="mt-3 pt-3 border-t border-brand-border flex items-center justify-between text-xs font-semibold text-brand-charcoal group-hover:text-brand-emerald transition-colors">
-                      <span>{liveCount} {liveCount === 1 ? 'item' : 'items'}</span>
-                      <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                    <div className="mt-4 pt-3 border-t border-brand-plum/10 flex items-center justify-between text-xs font-semibold text-brand-plum group-hover:text-brand-purple transition-colors">
+                      <span>
+                        {liveCount > 0 ? `${liveCount} ${liveCount === 1 ? 'find' : 'finds'}` : 'Explore category'}
+                      </span>
+                      <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                     </div>
                   </div>
                 </Link>
               );
             })}
           </div>
-        </div>
-      </section>
+        </section>
+      </RevealOnScroll>
 
       {/* ========================================================
-          SECTION D: THE UNDER ₹99 COLLECTION
-          "Great Finds. Smaller Budgets."
+          SECTION C: TRENDING FINDS
       ======================================================== */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="rounded-3xl bg-brand-sage/40 border border-brand-sage p-6 sm:p-10">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
-            <div>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-brand-emerald text-brand-white mb-2">
-                Budget Heroics
-              </span>
-              <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-brand-charcoal">
-                Great Finds. Smaller Budgets.
-              </h2>
-              <p className="text-sm text-brand-charcoal/70 mt-1 max-w-xl">
-                High-utility products verified under ₹99 that punch far above their weight. No disposable trinkets.
-              </p>
-            </div>
-
-            <Link
-              href="/collections/under-99"
-              className="inline-flex items-center gap-1.5 text-xs font-bold px-4 py-2.5 rounded-full bg-brand-charcoal text-brand-white hover:bg-brand-emerald transition-colors shrink-0"
-            >
-              <span>View All Under ₹99</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-          </div>
-
-          {under99Products.length > 0 ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {under99Products.map((product) => (
-                <ProductCard key={product.id} product={product} />
-              ))}
-            </div>
-          ) : (
-            <div className="text-center py-8 bg-brand-white/70 rounded-2xl border border-brand-border text-xs text-brand-charcoal/60">
-              No Under ₹99 products published yet.
-            </div>
-          )}
-        </div>
-      </section>
-
-      {/* New Arrivals */}
-      {newArrivals.length > 0 && (
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <RevealOnScroll>
+        <section id="trending" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-24">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
             <div>
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-emerald mb-1">
-                <Zap className="w-4 h-4" />
-                <span>Fresh Additions</span>
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-purple mb-1">
+                <TrendingUp className="w-4 h-4" />
+                <span>Trending Finds</span>
               </div>
-              <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-brand-charcoal">
-                New Arrivals
+              <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-brand-plum">
+                What&apos;s Catching Attention
               </h2>
             </div>
             <Link
-              href="/finds?filter=new-arrivals"
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-charcoal hover:text-brand-emerald transition-colors"
+              href="/finds?filter=trending"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-purple hover:text-brand-purpleHover transition-colors"
             >
-              <span>See All New Arrivals</span>
+              <span>See All Trending</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {newArrivals.map((product) => (
-              <ProductCard key={product.id} product={product} />
-            ))}
-          </div>
+          {trendingProducts.length > 0 ? (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {trendingProducts.map((product) => (
+                <ProductCard key={product.id} product={product} />
+              ))}
+            </div>
+          ) : (
+            <div className="text-center py-10 bg-white rounded-2xl border border-brand-border text-xs text-brand-muted">
+              No trending products published yet.
+            </div>
+          )}
         </section>
+      </RevealOnScroll>
+
+      {/* ========================================================
+          SECTION D: EDITOR'S PICKS ("Handpicked for You")
+      ======================================================== */}
+      {editorsPicks.length > 0 && (
+        <RevealOnScroll>
+          <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="mb-8">
+              <span className="text-xs font-bold uppercase tracking-wider text-brand-purple">
+                Editor&apos;s Picks
+              </span>
+              <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-brand-plum mt-1">
+                Handpicked for You
+              </h2>
+              <p className="text-sm text-brand-muted mt-1">
+                Standout selections highlighted for usefulness, thoughtful design, and everyday value.
+              </p>
+            </div>
+
+            <div className="space-y-8">
+              {editorsPicks.map((product, idx) => (
+                <div
+                  key={product.id}
+                  className={`rounded-3xl bg-white border border-brand-border p-6 sm:p-8 shadow-card flex flex-col ${
+                    idx % 2 === 1 ? 'lg:flex-row-reverse' : 'lg:flex-row'
+                  } gap-8 items-center`}
+                >
+                  <div className="w-full lg:w-1/2 relative aspect-[16/10] rounded-2xl overflow-hidden bg-brand-canvas border border-brand-border">
+                    <img
+                      src={product.thumbnail}
+                      alt={product.name}
+                      className="w-full h-full object-cover"
+                    />
+                    <div className="absolute top-4 left-4">
+                      <span className="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-brand-plum text-white">
+                        Editor&apos;s Pick
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="w-full lg:w-1/2 space-y-4">
+                    <div className="flex items-center gap-2 text-xs text-brand-muted">
+                      <span className="font-semibold text-brand-purple">{product.category}</span>
+                      <span>•</span>
+                      <span>{product.store}</span>
+                    </div>
+
+                    <Link href={`/finds/${product.slug}`}>
+                      <h3 className="font-display font-bold text-2xl text-brand-plum hover:text-brand-purple transition-colors">
+                        {product.name}
+                      </h3>
+                    </Link>
+
+                    <p className="text-sm text-brand-muted leading-relaxed bg-brand-canvas p-4 rounded-2xl border border-brand-border line-clamp-4">
+                      {product.editorialReview || product.description}
+                    </p>
+
+                    {product.pros.length > 0 && (
+                      <div className="space-y-1.5 pt-1">
+                        <p className="text-xs font-bold text-brand-plum uppercase tracking-wider">
+                          Highlights
+                        </p>
+                        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-brand-muted">
+                          {product.pros.slice(0, 4).map((pro, i) => (
+                            <li key={i} className="flex items-start gap-1.5">
+                              <Check className="w-3.5 h-3.5 text-brand-purple shrink-0 mt-0.5" />
+                              <span>{pro}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+
+                    <div className="pt-4 flex flex-wrap items-center justify-between gap-3 border-t border-brand-border">
+                      <div>
+                        <span className="text-xs text-brand-muted block">Current Price</span>
+                        <span className="font-display font-extrabold text-xl text-brand-plum">
+                          {formatINR(product.price)}
+                        </span>
+                      </div>
+
+                      <div className="flex items-center gap-3">
+                        <Link
+                          href={`/finds/${product.slug}`}
+                          className="text-xs font-semibold px-4 py-2.5 rounded-xl bg-brand-lavender/60 text-brand-plum hover:bg-brand-lavender transition-colors"
+                        >
+                          View Details
+                        </Link>
+
+                        <a
+                          href={product.affiliateUrl}
+                          target="_blank"
+                          rel="noopener noreferrer sponsored"
+                          className="inline-flex items-center gap-1.5 text-xs font-semibold px-4 py-2.5 rounded-xl bg-brand-purple text-white hover:bg-brand-purpleHover transition-colors shadow-subtle"
+                        >
+                          <span>View Deal</span>
+                          <ExternalLink className="w-3 h-3" />
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+        </RevealOnScroll>
       )}
 
-      {/* Compliant In-Feed AdSense Placeholder (Disabled by default) */}
+      {/* ========================================================
+          SECTION E: BEST FINDS UNDER ₹999 (Dreamy Lavender Showcase)
+      ======================================================== */}
+      <RevealOnScroll>
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="rounded-3xl bg-brand-lavender/65 border border-brand-softLavender/60 p-6 sm:p-10">
+            <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+              <div>
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-brand-purple text-white mb-2">
+                  Budget Favorites
+                </span>
+                <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-brand-plum">
+                  Best Finds Under ₹999
+                </h2>
+                <p className="text-sm text-brand-muted mt-1 max-w-xl">
+                  Thoughtful everyday upgrades, accessories, and practical tools priced under ₹999.
+                </p>
+              </div>
+
+              <Link
+                href="/collections/under-999"
+                className="inline-flex items-center gap-1.5 text-xs font-bold px-5 py-2.5 rounded-full bg-brand-purple text-white hover:bg-brand-purpleHover transition-colors shrink-0 shadow-subtle"
+              >
+                <span>View All Under ₹999</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+
+            {under999Products.length > 0 ? (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                {under999Products.map((product) => (
+                  <ProductCard key={product.id} product={product} />
+                ))}
+              </div>
+            ) : (
+              <div className="text-center py-8 bg-white/80 rounded-2xl border border-brand-border text-xs text-brand-muted">
+                No products under ₹999 published yet.
+              </div>
+            )}
+          </div>
+        </section>
+      </RevealOnScroll>
+
+      {/* ========================================================
+          SECTION F: NEW ARRIVALS & RECENTLY ADDED
+      ======================================================== */}
+      {newArrivals.length > 0 && (
+        <RevealOnScroll>
+          <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+              <div>
+                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-purple mb-1">
+                  <Zap className="w-4 h-4" />
+                  <span>Fresh Additions</span>
+                </div>
+                <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-brand-plum">
+                  New Arrivals
+                </h2>
+              </div>
+              <Link
+                href="/finds?filter=new-arrivals"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-purple hover:text-brand-purpleHover transition-colors"
+              >
+                <span>See All New Arrivals</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {newArrivals.map((product) => (
+                <ProductCard key={product.id} product={product} />
+              ))}
+            </div>
+          </section>
+        </RevealOnScroll>
+      )}
+
+      {recentlyAdded.length > 0 && (
+        <RevealOnScroll>
+          <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="rounded-3xl bg-brand-blush/50 border border-brand-border p-6 sm:p-10">
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+                <div>
+                  <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-purple mb-1">
+                    <Clock className="w-4 h-4" />
+                    <span>Latest Updates</span>
+                  </div>
+                  <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-brand-plum">
+                    Recently Added
+                  </h2>
+                </div>
+                <Link
+                  href="/finds"
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-purple hover:text-brand-purpleHover transition-colors"
+                >
+                  <span>Browse Full Catalog</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                {recentlyAdded.map((product) => (
+                  <ProductCard key={product.id} product={product} />
+                ))}
+              </div>
+            </div>
+          </section>
+        </RevealOnScroll>
+      )}
+
+      {/* Compliant AdSense Slot */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <AdSenseSlot slotId="home-feed-1" format="horizontal" />
       </div>
 
       {/* ========================================================
-          SECTION E: EDITOR'S PICKS
-          "Handpicked for You" with deeper editorial reviews
+          SECTION G: EXPLORE ALL PRODUCTS (Interactive Filter Feed)
       ======================================================== */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="mb-8">
-          <span className="text-xs font-bold uppercase tracking-wider text-brand-emerald">
-            In-Depth Evaluation
-          </span>
-          <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-brand-charcoal mt-1">
-            Handpicked for You
-          </h2>
-          <p className="text-sm text-brand-charcoal/70 mt-1">
-            Detailed breakdowns explaining exactly why each item earned a permanent place on our desks and in our homes.
-          </p>
-        </div>
-
-        {editorsPicks.length > 0 ? (
-          <div className="space-y-8">
-            {editorsPicks.map((product, idx) => (
-            <div
-              key={product.id}
-              className={`rounded-3xl bg-brand-white border border-brand-border p-6 sm:p-8 shadow-card flex flex-col ${
-                idx % 2 === 1 ? 'lg:flex-row-reverse' : 'lg:flex-row'
-              } gap-8 items-center`}
-            >
-              {/* Product Visual */}
-              <div className="w-full lg:w-1/2 relative aspect-[16/10] rounded-2xl overflow-hidden bg-brand-softgrey">
-                <img
-                  src={product.thumbnail}
-                  alt={product.name}
-                  className="w-full h-full object-cover"
-                />
-                <div className="absolute top-4 left-4">
-                  <span className="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-brand-charcoal text-brand-white">
-                    Editor’s Choice
-                  </span>
-                </div>
-              </div>
-
-              {/* Product Editorial Rationale */}
-              <div className="w-full lg:w-1/2 space-y-4">
-                <div className="flex items-center gap-2 text-xs text-brand-charcoal/60">
-                  <span className="font-semibold text-brand-charcoal">{product.category}</span>
-                  <span>•</span>
-                  <span>Verified {product.store}</span>
-                </div>
-
-                <Link href={`/finds/${product.slug}`}>
-                  <h3 className="font-display font-bold text-2xl text-brand-charcoal hover:text-brand-emerald transition-colors">
-                    {product.name}
-                  </h3>
-                </Link>
-
-                <p className="text-xs font-semibold text-brand-emerald uppercase tracking-wider">
-                  Why We Selected This
-                </p>
-
-                <p className="text-sm text-brand-charcoal/80 leading-relaxed italic bg-brand-offwhite p-4 rounded-xl border border-brand-border/60 line-clamp-4">
-                  &ldquo;{product.editorialReview || product.description}&rdquo;
-                </p>
-
-                <div className="space-y-1.5 pt-2">
-                  <p className="text-xs font-bold text-brand-charcoal uppercase tracking-wider">
-                    Key Advantages
-                  </p>
-                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-brand-charcoal/70">
-                    {product.pros.slice(0, 4).map((pro, i) => (
-                      <li key={i} className="flex items-start gap-1.5">
-                        <Check className="w-3.5 h-3.5 text-brand-emerald shrink-0 mt-0.5" />
-                        <span>{pro}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="pt-4 flex items-center justify-between border-t border-brand-border">
-                  <div>
-                    <span className="text-xs text-brand-charcoal/50 block">Current Price</span>
-                    <span className="font-display font-extrabold text-xl text-brand-charcoal">
-                      {formatINR(product.price)}
-                    </span>
-                  </div>
-
-                  <div className="flex items-center gap-3">
-                    <Link
-                      href={`/finds/${product.slug}`}
-                      className="text-xs font-semibold px-4 py-2.5 rounded-xl bg-brand-softgrey text-brand-charcoal hover:bg-brand-sage transition-colors"
-                    >
-                      Read Full Review
-                    </Link>
-
-                    <a
-                      href={product.affiliateUrl}
-                      target="_blank"
-                      rel="noopener noreferrer sponsored"
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold px-4 py-2.5 rounded-xl bg-brand-emerald text-brand-white hover:bg-brand-emeraldDark transition-colors shadow-subtle"
-                    >
-                      <span>View Deal</span>
-                      <ExternalLink className="w-3 h-3" />
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-            ))}
-          </div>
-        ) : (
-          <div className="text-center py-10 bg-brand-white rounded-2xl border border-brand-border text-xs text-brand-charcoal/60">
-            No Editor&apos;s Picks published yet.
-          </div>
-        )}
-      </section>
-
-      {/* ========================================================
-          SECTION F: DYNAMIC DISCOVERY FEED
-          Interactive category filters, price filters & sort
-      ======================================================== */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
-          <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-brand-emerald">
-              Interactive Catalog
-            </span>
-            <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-brand-charcoal mt-1">
-              Discover Something New
-            </h2>
-            <p className="text-sm text-brand-charcoal/70 mt-1">
-              Filter by aisle or budget to surface the exact upgrade for your lifestyle.
-            </p>
-          </div>
-
-          <Link
-            href="/finds"
-            className="text-xs font-bold text-brand-charcoal hover:text-brand-emerald inline-flex items-center gap-1"
-          >
-            Open Full Directory <ArrowRight className="w-3.5 h-3.5" />
-          </Link>
-        </div>
-
-        {/* Filter Controls Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-4 p-4 rounded-2xl bg-brand-white border border-brand-border shadow-subtle mb-8">
-          {/* Category Chips */}
-          <div className="flex items-center gap-2 overflow-x-auto pb-1 max-w-full">
-            <button
-              onClick={() => setSelectedCategory('all')}
-              className={`text-xs font-semibold px-3 py-1.5 rounded-full transition-colors shrink-0 ${
-                selectedCategory === 'all'
-                  ? 'bg-brand-charcoal text-brand-white'
-                  : 'bg-brand-offwhite text-brand-charcoal/70 hover:bg-brand-softgrey'
-              }`}
-            >
-              All Categories
-            </button>
-            {categories.slice(0, 5).map((cat) => (
-              <button
-                key={cat.id}
-                onClick={() => setSelectedCategory(cat.slug)}
-                className={`text-xs font-semibold px-3 py-1.5 rounded-full transition-colors shrink-0 ${
-                  selectedCategory === cat.slug
-                    ? 'bg-brand-emerald text-brand-white'
-                    : 'bg-brand-offwhite text-brand-charcoal/70 hover:bg-brand-softgrey'
-                }`}
-              >
-                {cat.name}
-              </button>
-            ))}
-          </div>
-
-          {/* Price Range & Spotlight Filter */}
-          <div className="flex items-center gap-2 text-xs font-semibold text-brand-charcoal/70">
-            <select
-              value={selectedBadge}
-              onChange={(e) => setSelectedBadge(e.target.value as any)}
-              className="px-3 py-1.5 rounded-lg bg-brand-offwhite border border-brand-border text-brand-charcoal text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-brand-emerald"
-            >
-              <option value="all">All Finds</option>
-              <option value="featured">Featured Only</option>
-              <option value="new">New Arrivals</option>
-            </select>
-            <span className="hidden sm:inline">Price:</span>
-            <select
-              value={priceFilter}
-              onChange={(e) => setPriceFilter(e.target.value as any)}
-              className="px-3 py-1.5 rounded-lg bg-brand-offwhite border border-brand-border text-brand-charcoal text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-brand-emerald"
-            >
-              <option value="all">Any Price</option>
-              <option value="under500">Under ₹500</option>
-              <option value="under1000">₹500 - ₹1,000</option>
-              <option value="above1000">Above ₹1,000</option>
-            </select>
-          </div>
-        </div>
-
-        {/* Filtered Grid */}
-        {filteredDiscovery.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {filteredDiscovery.slice(0, 8).map((product) => (
-              <ProductCard key={product.id} product={product} />
-            ))}
-          </div>
-        ) : (
-          <div className="text-center py-12 bg-brand-white rounded-2xl border border-brand-border p-8">
-            <p className="font-display font-bold text-lg text-brand-charcoal">
-              No products match this specific filter
-            </p>
-            <p className="text-xs text-brand-charcoal/60 mt-1">
-              Try resetting the price filter or selecting another category.
-            </p>
-            <button
-              onClick={() => { setSelectedCategory('all'); setSelectedBadge('all'); setPriceFilter('all'); }}
-              className="mt-4 text-xs font-semibold px-4 py-2 rounded-full bg-brand-charcoal text-brand-white hover:bg-brand-emerald transition-colors"
-            >
-              Reset Filters
-            </button>
-          </div>
-        )}
-      </section>
-
-      {/* ========================================================
-          SECTION G: PRODUCT GUIDES & ARTICLES
-          Original digital magazine articles
-      ======================================================== */}
-      <section className="bg-brand-softgrey/30 py-16 border-y border-brand-border">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+      <RevealOnScroll>
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
             <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-brand-emerald flex items-center gap-1.5">
-                <BookOpen className="w-3.5 h-3.5" />
-                The Magazine
+              <span className="text-xs font-bold uppercase tracking-wider text-brand-purple">
+                Interactive Discovery
               </span>
-              <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-brand-charcoal mt-1">
-                Editorial Product Guides
+              <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-brand-plum mt-1">
+                Explore All Products
               </h2>
-              <p className="text-sm text-brand-charcoal/70 mt-1">
-                Thoughtful essays, buyer blueprints, and ergonomic breakdowns written by our editors.
+              <p className="text-sm text-brand-muted mt-1">
+                Filter by category, highlight, or price range to find items tailored to your needs.
               </p>
             </div>
 
             <Link
-              href="/guides"
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-charcoal hover:text-brand-emerald transition-colors"
+              href="/finds"
+              className="text-xs font-bold text-brand-purple hover:text-brand-purpleHover inline-flex items-center gap-1"
             >
-              <span>View All Guides</span>
-              <ArrowRight className="w-4 h-4" />
+              Open Full Search &amp; Filters <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {guides.slice(0, 3).map((guide) => (
-              <article
-                key={guide.id}
-                className="group flex flex-col bg-brand-white rounded-2xl border border-brand-border overflow-hidden shadow-subtle hover:shadow-cardHover transition-all"
+          {/* Filter Bar */}
+          <div className="flex flex-wrap items-center justify-between gap-4 p-4 rounded-2xl bg-white border border-brand-border shadow-subtle mb-8">
+            <div className="flex items-center gap-2 overflow-x-auto pb-1 max-w-full">
+              <button
+                onClick={() => setSelectedCategory('all')}
+                className={`text-xs font-semibold px-3.5 py-1.5 rounded-full transition-colors shrink-0 ${
+                  selectedCategory === 'all'
+                    ? 'bg-brand-purple text-white'
+                    : 'bg-brand-canvas text-brand-muted hover:bg-brand-lavender/50 hover:text-brand-plum'
+                }`}
               >
-                <div className="relative aspect-[16/10] overflow-hidden bg-brand-softgrey">
-                  <img
-                    src={guide.coverImage}
-                    alt={guide.title}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    loading="lazy"
-                  />
-                  <div className="absolute top-3 left-3">
-                    <span className="px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider rounded-full bg-brand-charcoal/90 text-brand-white backdrop-blur-md">
-                      {guide.category}
-                    </span>
-                  </div>
-                </div>
+                All Categories
+              </button>
+              {categories.map((cat) => (
+                <button
+                  key={cat.id}
+                  onClick={() => setSelectedCategory(cat.slug)}
+                  className={`text-xs font-semibold px-3.5 py-1.5 rounded-full transition-colors shrink-0 ${
+                    selectedCategory === cat.slug
+                      ? 'bg-brand-purple text-white'
+                      : 'bg-brand-canvas text-brand-muted hover:bg-brand-lavender/50 hover:text-brand-plum'
+                  }`}
+                >
+                  {cat.name}
+                </button>
+              ))}
+            </div>
 
-                <div className="p-6 flex-1 flex flex-col justify-between">
-                  <div>
-                    <div className="flex items-center gap-2 text-xs text-brand-charcoal/50 mb-2">
-                      <span>{guide.readTime}</span>
-                      <span>•</span>
-                      <span>{guide.publishDate}</span>
-                    </div>
+            <div className="flex items-center gap-2 text-xs font-semibold">
+              <select
+                value={selectedBadge}
+                onChange={(e) => setSelectedBadge(e.target.value as any)}
+                aria-label="Filter by highlight"
+                className="px-3 py-1.5 rounded-xl bg-brand-canvas border border-brand-border text-brand-plum text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-brand-purple"
+              >
+                <option value="all">All Finds</option>
+                <option value="trending">Trending</option>
+                <option value="editors-pick">Editor&apos;s Picks</option>
+                <option value="new">New Arrivals</option>
+              </select>
 
-                    <Link href={`/guides/${guide.slug}`}>
-                      <h3 className="font-display font-bold text-lg text-brand-charcoal group-hover:text-brand-emerald transition-colors leading-snug">
-                        {guide.title}
-                      </h3>
-                    </Link>
-
-                    <p className="mt-2 text-xs text-brand-charcoal/70 line-clamp-2 leading-relaxed">
-                      {guide.excerpt}
-                    </p>
-                  </div>
-
-                  <div className="mt-6 pt-4 border-t border-brand-border flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      <img
-                        src={guide.author.avatar}
-                        alt={guide.author.name}
-                        className="w-6 h-6 rounded-full object-cover"
-                      />
-                      <span className="text-xs font-semibold text-brand-charcoal">
-                        {guide.author.name}
-                      </span>
-                    </div>
-
-                    <Link
-                      href={`/guides/${guide.slug}`}
-                      className="text-xs font-bold text-brand-emerald group-hover:underline inline-flex items-center gap-1"
-                    >
-                      Read <ArrowRight className="w-3.5 h-3.5" />
-                    </Link>
-                  </div>
-                </div>
-              </article>
-            ))}
+              <select
+                value={priceFilter}
+                onChange={(e) => setPriceFilter(e.target.value as any)}
+                aria-label="Filter by price"
+                className="px-3 py-1.5 rounded-xl bg-brand-canvas border border-brand-border text-brand-plum text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-brand-purple"
+              >
+                <option value="all">Any Price</option>
+                <option value="under500">Under ₹500</option>
+                <option value="under999">Under ₹999</option>
+                <option value="above999">Above ₹999</option>
+              </select>
+            </div>
           </div>
-        </div>
-      </section>
+
+          {filteredDiscovery.length > 0 ? (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {filteredDiscovery.slice(0, 8).map((product) => (
+                <ProductCard key={product.id} product={product} />
+              ))}
+            </div>
+          ) : (
+            <div className="text-center py-12 bg-white rounded-3xl border border-brand-border p-8">
+              <p className="font-display font-bold text-lg text-brand-plum">
+                No products match this filter
+              </p>
+              <p className="text-xs text-brand-muted mt-1">
+                Try resetting the price range or choosing another category.
+              </p>
+              <button
+                onClick={() => {
+                  setSelectedCategory('all');
+                  setSelectedBadge('all');
+                  setPriceFilter('all');
+                }}
+                className="mt-4 text-xs font-semibold px-5 py-2.5 rounded-full bg-brand-purple text-white hover:bg-brand-purpleHover transition-colors"
+              >
+                Clear Filters
+              </button>
+            </div>
+          )}
+        </section>
+      </RevealOnScroll>
 
       {/* ========================================================
-          SECTION H: NEWSLETTER
-          "Good Finds, Delivered."
+          SECTION H: PRODUCT GUIDES
+      ======================================================== */}
+      <RevealOnScroll>
+        <section className="bg-brand-blush/35 py-16 border-y border-brand-border">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+              <div>
+                <span className="text-xs font-bold uppercase tracking-wider text-brand-purple flex items-center gap-1.5">
+                  <BookOpen className="w-3.5 h-3.5" />
+                  The SHREORA Journal
+                </span>
+                <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-brand-plum mt-1">
+                  Editorial Product Guides
+                </h2>
+                <p className="text-sm text-brand-muted mt-1">
+                  Original buying guides, workspace breakdowns, and thoughtful product roundups.
+                </p>
+              </div>
+
+              <Link
+                href="/guides"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-purple hover:text-brand-purpleHover transition-colors"
+              >
+                <span>View All Guides</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {guides.slice(0, 3).map((guide) => (
+                <article
+                  key={guide.id}
+                  className="group flex flex-col bg-white rounded-3xl border border-brand-border overflow-hidden shadow-subtle hover:shadow-cardHover transition-all duration-300"
+                >
+                  <div className="relative aspect-[16/10] overflow-hidden bg-brand-canvas">
+                    <img
+                      src={guide.coverImage}
+                      alt={guide.title}
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      loading="lazy"
+                    />
+                    <div className="absolute top-3 left-3">
+                      <span className="px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider rounded-full bg-brand-plum/90 text-white backdrop-blur-md">
+                        {guide.category}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="p-6 flex-1 flex flex-col justify-between">
+                    <div>
+                      <div className="flex items-center gap-2 text-xs text-brand-muted mb-2">
+                        <span>{guide.readTime}</span>
+                        <span>•</span>
+                        <span>{guide.publishDate}</span>
+                      </div>
+
+                      <Link href={`/guides/${guide.slug}`}>
+                        <h3 className="font-display font-bold text-lg text-brand-plum group-hover:text-brand-purple transition-colors leading-snug">
+                          {guide.title}
+                        </h3>
+                      </Link>
+
+                      <p className="mt-2 text-xs text-brand-muted line-clamp-2 leading-relaxed">
+                        {guide.excerpt}
+                      </p>
+                    </div>
+
+                    <div className="mt-6 pt-4 border-t border-brand-border flex items-center justify-between">
+                      <div className="flex items-center gap-2">
+                        <img
+                          src={guide.author.avatar}
+                          alt={guide.author.name}
+                          className="w-6 h-6 rounded-full object-cover"
+                        />
+                        <span className="text-xs font-semibold text-brand-plum">
+                          {guide.author.name}
+                        </span>
+                      </div>
+
+                      <Link
+                        href={`/guides/${guide.slug}`}
+                        className="text-xs font-bold text-brand-purple group-hover:underline inline-flex items-center gap-1"
+                      >
+                        Read <ArrowRight className="w-3.5 h-3.5" />
+                      </Link>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      </RevealOnScroll>
+
+      {/* ========================================================
+          SECTION I: NEWSLETTER
       ======================================================== */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <NewsletterBox />
@@ -721,4 +786,3 @@ export function HomeClient({ initialProducts, categories, guides }: HomeClientPr
     </div>
   );
 }
-

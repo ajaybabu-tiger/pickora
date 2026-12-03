@@ -794,9 +794,9 @@ export function AdminDashboardClient({
                                   Trending
                                 </span>
                               )}
-                              {(product.under999 || product.price <= 99) && (
+                              {(product.under999 || product.price <= 999) && (
                                 <span className="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-brand-sage text-brand-charcoal">
-                                  &lt;₹99
+                                  &lt;₹999
                                 </span>
                               )}
                               {product.newArrival && (

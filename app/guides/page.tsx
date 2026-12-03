@@ -5,7 +5,7 @@ import { AdSenseSlot } from '@/components/AdSenseSlot';
 
 export const metadata = {
   title: 'Editorial Guides & Reviews — SHREORA',
-  description: 'Original in-depth buying guides, workspace breakdowns, and lifestyle utility reviews from the SHREORA editorial team. Shop smarter, not harder.',
+  description: 'Original in-depth buying guides, workspace breakdowns, and lifestyle utility reviews from the SHREORA editorial team. Discover. Choose. Enjoy.',
 };
 
 export default async function GuidesPage() {

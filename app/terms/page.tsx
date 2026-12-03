@@ -3,7 +3,7 @@ import Link from 'next/link';
 
 export const metadata = {
   title: 'Terms of Service — SHREORA',
-  description: 'Terms and conditions governing the use of SHREORA platform and services. Shop smarter, not harder.',
+  description: 'Terms and conditions governing the use of SHREORA platform and services. Discover. Choose. Enjoy.',
 };
 
 export default function TermsPage() {
