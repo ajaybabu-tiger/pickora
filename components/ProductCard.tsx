@@ -80,9 +80,9 @@ export function ProductCard({ product, layout = 'standard' }: ProductCardProps) 
               Editor’s Pick
             </span>
           )}
-          {product.under999 && (
+          {(product.under999 || product.price <= 99) && (
             <span className="px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider rounded-full bg-brand-emerald text-brand-white shadow-subtle">
-              Under ₹999
+              Under ₹99
             </span>
           )}
         </div>

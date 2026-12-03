@@ -34,11 +34,11 @@ export function HomeClient({ initialProducts, categories, guides }: HomeClientPr
 
   const heroProduct = initialProducts.find(p => p.featured) || initialProducts[0];
 
-  // Filter products for Featured, Trending, Under ₹999, Editor's Picks, New Arrivals
+  // Filter products for Featured, Trending, Under ₹99, Editor's Picks, New Arrivals
   const featuredProducts = initialProducts.filter(p => p.featured).slice(0, 4);
   const trendingProducts = initialProducts.filter(p => p.trending).slice(0, 4);
-  const allUnder999 = initialProducts.filter(p => p.under999 || p.price <= 999);
-  const under999Products = allUnder999.slice(0, 4);
+  const allUnder99 = initialProducts.filter(p => p.under999 || p.price <= 99);
+  const under99Products = allUnder99.slice(0, 4);
   const editorsPicks = initialProducts.filter(p => p.editorsPick).slice(0, 3);
   const newArrivals = initialProducts.filter(p => p.newArrival).slice(0, 4);
 
@@ -68,7 +68,7 @@ export function HomeClient({ initialProducts, categories, guides }: HomeClientPr
             <div className="lg:col-span-7 space-y-6">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-sage/80 border border-brand-emerald/20 text-brand-charcoal text-xs font-semibold">
                 <Sparkles className="w-3.5 h-3.5 text-brand-emerald" />
-                <span>PICKORA — Shop smarter, not harder</span>
+                <span>SHREORA — Shop smarter, not harder</span>
               </div>
 
               <h1 className="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl text-brand-charcoal tracking-tight leading-[1.08]">
@@ -185,9 +185,9 @@ export function HomeClient({ initialProducts, categories, guides }: HomeClientPr
                     ₹
                   </div>
                   <div>
-                    <p className="text-xs font-bold text-brand-charcoal">Under ₹999 Picks</p>
+                    <p className="text-xs font-bold text-brand-charcoal">Under ₹99 Picks</p>
                     <p className="text-[11px] text-brand-charcoal/60">
-                      {allUnder999.length} verified {allUnder999.length === 1 ? 'item' : 'items'}
+                      {allUnder99.length} verified {allUnder99.length === 1 ? 'item' : 'items'}
                     </p>
                   </div>
                 </div>
@@ -322,7 +322,7 @@ export function HomeClient({ initialProducts, categories, guides }: HomeClientPr
       </section>
 
       {/* ========================================================
-          SECTION D: THE UNDER ₹999 COLLECTION
+          SECTION D: THE UNDER ₹99 COLLECTION
           "Great Finds. Smaller Budgets."
       ======================================================== */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -336,28 +336,28 @@ export function HomeClient({ initialProducts, categories, guides }: HomeClientPr
                 Great Finds. Smaller Budgets.
               </h2>
               <p className="text-sm text-brand-charcoal/70 mt-1 max-w-xl">
-                High-utility products verified under ₹999 that punch far above their weight. No disposable trinkets.
+                High-utility products verified under ₹99 that punch far above their weight. No disposable trinkets.
               </p>
             </div>
 
             <Link
-              href="/collections/under-999"
+              href="/collections/under-99"
               className="inline-flex items-center gap-1.5 text-xs font-bold px-4 py-2.5 rounded-full bg-brand-charcoal text-brand-white hover:bg-brand-emerald transition-colors shrink-0"
             >
-              <span>View All Under ₹999</span>
+              <span>View All Under ₹99</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
 
-          {under999Products.length > 0 ? (
+          {under99Products.length > 0 ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {under999Products.map((product) => (
+              {under99Products.map((product) => (
                 <ProductCard key={product.id} product={product} />
               ))}
             </div>
           ) : (
             <div className="text-center py-8 bg-brand-white/70 rounded-2xl border border-brand-border text-xs text-brand-charcoal/60">
-              No Under ₹999 products published yet.
+              No Under ₹99 products published yet.
             </div>
           )}
         </div>
@@ -456,8 +456,8 @@ export function HomeClient({ initialProducts, categories, guides }: HomeClientPr
                   Why We Selected This
                 </p>
 
-                <p className="text-sm text-brand-charcoal/80 leading-relaxed italic bg-brand-offwhite p-4 rounded-xl border border-brand-border/60">
-                  &ldquo;{product.editorialReview}&rdquo;
+                <p className="text-sm text-brand-charcoal/80 leading-relaxed italic bg-brand-offwhite p-4 rounded-xl border border-brand-border/60 line-clamp-4">
+                  &ldquo;{product.editorialReview || product.description}&rdquo;
                 </p>
 
                 <div className="space-y-1.5 pt-2">

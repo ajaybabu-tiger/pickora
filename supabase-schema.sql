@@ -93,7 +93,7 @@ CREATE TABLE IF NOT EXISTS public.contact_inquiries (
 
 -- ROW LEVEL SECURITY (RLS) POLICIES
 
--- Products: Everyone can read published items; authenticated admin or anon with passkey can manage
+-- Products: Everyone can read published items; authenticated admins can manage all rows
 ALTER TABLE public.products ENABLE ROW LEVEL SECURITY;
 
 CREATE POLICY "Public can view published products"
@@ -101,13 +101,30 @@ CREATE POLICY "Public can view published products"
   FOR SELECT
   USING (published = true);
 
--- For web admin dashboard updates directly using anon key:
-CREATE POLICY "Enable write access for admin dashboard"
+CREATE POLICY "Authenticated admins can view all products"
   ON public.products
-  FOR ALL
-  TO anon, authenticated
+  FOR SELECT
+  TO authenticated
+  USING (true);
+
+CREATE POLICY "Authenticated admins can insert products"
+  ON public.products
+  FOR INSERT
+  TO authenticated
+  WITH CHECK (true);
+
+CREATE POLICY "Authenticated admins can update products"
+  ON public.products
+  FOR UPDATE
+  TO authenticated
   USING (true)
   WITH CHECK (true);
+
+CREATE POLICY "Authenticated admins can delete products"
+  ON public.products
+  FOR DELETE
+  TO authenticated
+  USING (true);
 
 -- Guides: Everyone can read published guides
 ALTER TABLE public.guides ENABLE ROW LEVEL SECURITY;

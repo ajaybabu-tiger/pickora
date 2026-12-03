@@ -5,7 +5,7 @@ import { categoryService, productService } from '@/lib/supabase';
 export const dynamic = 'force-dynamic';
 
 export const metadata = {
-  title: 'Explore Categories — PICKORA',
+  title: 'Explore Categories — SHREORA',
   description: 'Shop smarter, not harder. Browse curated product discovery categories: Tech & Gadgets, Home & Living, Student Essentials, Everyday Tools and more.',
 };
 

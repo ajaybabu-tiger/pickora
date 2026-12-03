@@ -105,7 +105,7 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search PICKORA finds, guides, or categories (e.g. 'desk', 'coffee', 'under 999')..."
+            placeholder="Search SHREORA finds, guides, or categories (e.g. 'desk', 'coffee', 'under 99')..."
             className="w-full bg-transparent text-brand-charcoal placeholder:text-brand-charcoal/40 text-base md:text-lg focus:outline-none"
           />
           {query && (
@@ -132,7 +132,7 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
                 <Sparkles className="w-3.5 h-3.5 text-brand-emerald" /> Popular Searches
               </p>
               <div className="flex flex-wrap gap-2">
-                {['Desk Mat', 'Monitor Light', 'Rechargeable Frother', 'Under ₹999', 'College Essentials', 'Silent Mouse', 'Travel Cubes'].map((term) => (
+                {['Desk Mat', 'Monitor Light', 'Rechargeable Frother', 'Under ₹99', 'College Essentials', 'Silent Mouse', 'Travel Cubes'].map((term) => (
                   <button
                     key={term}
                     onClick={() => setQuery(term)}

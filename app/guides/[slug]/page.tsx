@@ -23,10 +23,10 @@ export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({ params }: GuidePageProps) {
   const guide = await guideService.getBySlug(params.slug);
-  if (!guide) return { title: 'Guide Not Found — PICKORA' };
+  if (!guide) return { title: 'Guide Not Found — SHREORA' };
 
   return {
-    title: `${guide.title} — PICKORA Editorial`,
+    title: `${guide.title} — SHREORA Editorial`,
     description: guide.excerpt,
     openGraph: {
       title: guide.title,
@@ -68,8 +68,8 @@ export default async function GuideDetailPage({ params }: GuidePageProps) {
     },
     publisher: {
       '@type': 'Organization',
-      name: 'PICKORA',
-      url: 'https://pickora.in',
+      name: 'SHREORA',
+      url: 'https://shreora.in',
     },
   };
 
@@ -148,7 +148,7 @@ export default async function GuideDetailPage({ params }: GuidePageProps) {
 
         {/* Affiliate Disclosure Notice */}
         <div className="p-4 rounded-2xl bg-brand-offwhite border border-brand-border text-xs text-brand-charcoal/70 leading-relaxed">
-          <strong className="text-brand-charcoal">Editorial &amp; Affiliate Disclosure:</strong> All recommendations in this guide are independently chosen by our writers and editors. If you purchase through our links, PICKORA may earn a referral commission from Amazon or Flipkart at no extra cost to you.
+          <strong className="text-brand-charcoal">Editorial &amp; Affiliate Disclosure:</strong> All recommendations in this guide are independently chosen by our writers and editors. If you purchase through our links, SHREORA may earn a referral commission from Amazon or Flipkart at no extra cost to you.
         </div>
 
         {/* Table of Contents */}

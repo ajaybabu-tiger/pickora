@@ -3,8 +3,8 @@ import Link from 'next/link';
 import { ShieldCheck } from 'lucide-react';
 
 export const metadata = {
-  title: 'Editorial Policy — PICKORA',
-  description: 'How PICKORA selects, verifies, tests, and evaluates products for Indian consumers. Shop smarter, not harder.',
+  title: 'Editorial Policy — SHREORA',
+  description: 'How SHREORA selects, verifies, tests, and evaluates products for Indian consumers. Shop smarter, not harder.',
 };
 
 export default function EditorialPolicyPage() {
@@ -19,7 +19,7 @@ export default function EditorialPolicyPage() {
           Editorial &amp; Testing Policy
         </h1>
         <p className="text-base text-brand-charcoal/70 mt-2">
-          Last revised: November 2026. PICKORA operates under strict guidelines of transparency, independence, and consumer advocacy.
+          Last revised: November 2026. SHREORA operates under strict guidelines of transparency, independence, and consumer advocacy.
         </p>
       </div>
 
@@ -29,7 +29,7 @@ export default function EditorialPolicyPage() {
             1. Core Editorial Philosophy
           </h2>
           <p>
-            PICKORA was created to counter the growing volume of deceptive affiliate roundups and algorithmic product lists. Our editorial recommendations are chosen exclusively based on real-world utility, durable build quality, and honest price-to-performance value.
+            SHREORA was created to counter the growing volume of deceptive affiliate roundups and algorithmic product lists. Our editorial recommendations are chosen exclusively based on real-world utility, durable build quality, and honest price-to-performance value.
           </p>
         </section>
 
@@ -81,7 +81,7 @@ export default function EditorialPolicyPage() {
             3. Strict Anti-Pay-for-Play Guarantee
           </h2>
           <p>
-            Brands and manufacturers cannot buy editorial coverage on PICKORA. We do not accept sponsored product placements, paid positive reviews, or requests to modify our honest assessment of a product&apos;s drawbacks.
+            Brands and manufacturers cannot buy editorial coverage on SHREORA. We do not accept sponsored product placements, paid positive reviews, or requests to modify our honest assessment of a product&apos;s drawbacks.
           </p>
         </section>
 
@@ -90,7 +90,7 @@ export default function EditorialPolicyPage() {
             4. Corrections &amp; Price Updates
           </h2>
           <p>
-            Because online merchant pricing and stock change continuously, we re-verify product links periodically. If you notice a price discrepancy or discontinued item, please notify our team at <a href="mailto:editor@pickora.in" className="text-brand-emerald underline">editor@pickora.in</a> and we will verify within 48 hours.
+            Because online merchant pricing and stock change continuously, we re-verify product links periodically. If you notice a price discrepancy or discontinued item, please notify our team at <a href="mailto:editor@shreora.in" className="text-brand-emerald underline">editor@shreora.in</a> and we will verify within 48 hours.
           </p>
         </section>
       </div>

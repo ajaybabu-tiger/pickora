@@ -5,22 +5,34 @@ import { Footer } from '@/components/Footer';
 import { CompareDrawer } from '@/components/CompareDrawer';
 
 export const metadata: Metadata = {
-  title: 'PICKORA — Shop smarter, not harder.',
-  description: 'A curated product discovery destination for Indian online shoppers. Discover smart gadgets, desk setups, everyday carry, lifestyle essentials and worthwhile deals.',
-  keywords: ['pickora', 'useful finds', 'smart gadgets india', 'desk accessories', 'under 999 finds', 'product discovery', 'everyday carry india'],
-  authors: [{ name: 'PICKORA Editorial Team' }],
-  metadataBase: new URL('https://pickora.in'),
+  title: 'SHREORA — Shop smarter, not harder.',
+  description: 'A curated product discovery destination for modern shoppers. Discover smart gadgets, fashion, home essentials, lifestyle products and useful everyday finds.',
+  keywords: ['shreora', 'product discovery', 'smart gadgets india', 'desk accessories', 'under 99 finds', 'home essentials', 'everyday finds'],
+  authors: [{ name: 'SHREORA Editorial Team' }],
+  metadataBase: new URL('https://shreora.in'),
+  manifest: '/site.webmanifest',
+  icons: {
+    icon: [
+      { url: '/assets/brand/favicon.svg', type: 'image/svg+xml' },
+      { url: '/assets/brand/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
+      { url: '/assets/brand/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
+      { url: '/assets/brand/favicon-48x48.png', sizes: '48x48', type: 'image/png' },
+    ],
+    apple: [
+      { url: '/assets/brand/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
+    ],
+  },
   openGraph: {
-    title: 'PICKORA — Shop smarter, not harder.',
+    title: 'SHREORA — Shop smarter, not harder.',
     description: 'Discover products that make everyday life smarter, simpler and more interesting.',
-    url: 'https://pickora.in',
-    siteName: 'PICKORA',
+    url: 'https://shreora.in',
+    siteName: 'SHREORA',
     locale: 'en_IN',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'PICKORA — Shop smarter, not harder.',
+    title: 'SHREORA — Shop smarter, not harder.',
     description: 'Discover products that make everyday life smarter, simpler and more interesting.',
   },
   robots: {
@@ -45,11 +57,11 @@ export default function RootLayout({
             __html: JSON.stringify({
               '@context': 'https://schema.org',
               '@type': 'WebSite',
-              name: 'PICKORA',
-              url: 'https://pickora.in',
+              name: 'SHREORA',
+              url: 'https://shreora.in',
               potentialAction: {
                 '@type': 'SearchAction',
-                target: 'https://pickora.in/finds?q={search_term_string}',
+                target: 'https://shreora.in/finds?q={search_term_string}',
                 'query-input': 'required name=search_term_string',
               },
             }),

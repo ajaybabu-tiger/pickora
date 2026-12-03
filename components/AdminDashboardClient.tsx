@@ -30,6 +30,7 @@ import {
 import { Product, GuideArticle, Collection, Category, StoreName } from '@/data/types';
 import { formatINR, formatDate, slugify } from '@/lib/utils';
 import { AdminProductModal } from '@/components/AdminProductModal';
+import { ShreoraIcon } from '@/components/ShreoraLogo';
 
 async function loadSupabaseClient() {
   const mod = await import('@/lib/supabaseClient');
@@ -124,30 +125,19 @@ export function AdminDashboardClient({
     }
   }, [router]);
 
-  // Verify passkey or Supabase Auth session on mount and subscribe to session changes
+  // Verify genuine Supabase Auth session on mount and subscribe to session changes
   useEffect(() => {
     let mounted = true;
     let unsubscribe: (() => void) | undefined;
 
+    if (typeof window !== 'undefined') {
+      localStorage.removeItem('pickora_admin_token');
+      localStorage.removeItem('pickora_admin_email');
+      sessionStorage.removeItem('pickora_admin_token');
+    }
+
     const verifySession = async () => {
       try {
-        // 1. Check local passkey session first
-        const storedPasskey = typeof window !== 'undefined'
-          ? (localStorage.getItem('pickora_admin_token') || sessionStorage.getItem('pickora_admin_token'))
-          : null;
-
-        const validPasskeys = ['usefulfinds2026', 'pickora2026'];
-        if (storedPasskey && (validPasskeys.includes(storedPasskey) || storedPasskey.length >= 6)) {
-          if (!mounted) return;
-          const email = localStorage.getItem('pickora_admin_email') || 'admin@pickora.in';
-          setAccessToken(storedPasskey);
-          setAdminEmail(email);
-          setAuthChecking(false);
-          loadProducts(storedPasskey);
-          return;
-        }
-
-        // 2. Check Supabase Auth session
         const supabase = await loadSupabaseClient();
         if (!mounted) return;
         if (!supabase) {
@@ -177,11 +167,8 @@ export function AdminDashboardClient({
         const { data: authListener } = supabase.auth.onAuthStateChange((event, nextSession) => {
           if (!mounted) return;
           if (event === 'SIGNED_OUT' || !nextSession?.access_token) {
-            const pKey = localStorage.getItem('pickora_admin_token');
-            if (!pKey) {
-              setAccessToken('');
-              router.replace('/admin/login');
-            }
+            setAccessToken('');
+            router.replace('/admin/login');
           } else {
             setAccessToken(nextSession.access_token);
             setAdminEmail(nextSession.user?.email || 'Admin');
@@ -202,11 +189,6 @@ export function AdminDashboardClient({
   }, [router, loadProducts]);
 
   const handleLogout = async () => {
-    if (typeof window !== 'undefined') {
-      localStorage.removeItem('pickora_admin_token');
-      localStorage.removeItem('pickora_admin_email');
-      sessionStorage.removeItem('pickora_admin_token');
-    }
     const supabase = await loadSupabaseClient();
     if (supabase) {
       await supabase.auth.signOut().catch(() => {});
@@ -214,17 +196,12 @@ export function AdminDashboardClient({
     router.replace('/admin/login');
   };
 
-  // Helper to obtain the freshest access token before mutations
+  // Helper to obtain the freshest Supabase JWT access token before mutations
   const getFreshToken = async (): Promise<string | null> => {
-    const storedPasskey = typeof window !== 'undefined'
-      ? (localStorage.getItem('pickora_admin_token') || sessionStorage.getItem('pickora_admin_token'))
-      : null;
-    if (storedPasskey) return storedPasskey;
-
     const supabase = await loadSupabaseClient();
-    if (!supabase) return accessToken || null;
+    if (!supabase) return null;
     const { data } = await supabase.auth.getSession();
-    const token = data?.session?.access_token || accessToken;
+    const token = data?.session?.access_token;
     if (!token) {
       router.replace('/admin/login');
       return null;
@@ -474,9 +451,12 @@ export function AdminDashboardClient({
   if (authChecking) {
     return (
       <div className="min-h-[70vh] flex items-center justify-center px-4">
-        <div className="flex items-center gap-2 text-sm text-brand-charcoal/70 font-medium">
-          <Loader2 className="w-5 h-5 animate-spin text-brand-emerald" />
-          <span>Verifying admin session...</span>
+        <div className="flex flex-col items-center gap-3 text-sm text-brand-charcoal/70 font-medium">
+          <ShreoraIcon size={36} decorative className="animate-pulse" />
+          <div className="flex items-center gap-2">
+            <Loader2 className="w-4 h-4 animate-spin text-brand-emerald" />
+            <span>Verifying SHREORA admin session...</span>
+          </div>
         </div>
       </div>
     );
@@ -522,9 +502,12 @@ export function AdminDashboardClient({
               </span>
             )}
           </div>
-          <h1 className="font-display font-extrabold text-3xl text-brand-charcoal mt-1">
-            PICKORA Admin
-          </h1>
+          <div className="flex items-center gap-2.5 mt-1">
+            <ShreoraIcon size={28} decorative />
+            <h1 className="font-display font-extrabold text-3xl text-brand-charcoal">
+              SHREORA Admin
+            </h1>
+          </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
@@ -811,9 +794,9 @@ export function AdminDashboardClient({
                                   Trending
                                 </span>
                               )}
-                              {product.under999 && (
+                              {(product.under999 || product.price <= 99) && (
                                 <span className="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-brand-sage text-brand-charcoal">
-                                  &lt;₹999
+                                  &lt;₹99
                                 </span>
                               )}
                               {product.newArrival && (
@@ -1002,7 +985,7 @@ export function AdminDashboardClient({
           categories={categories}
           accessToken={accessToken}
           onClose={() => setModalOpen(false)}
-          onSaved={(saved, wasNew) => {
+          onSaved={async (saved, wasNew) => {
             if (wasNew) {
               setProducts((prev) => [saved, ...prev]);
               showToast(saved.published ? 'Product published to Supabase' : 'Product saved as draft');
@@ -1011,6 +994,10 @@ export function AdminDashboardClient({
               showToast('Product updated in Supabase');
             }
             setModalOpen(false);
+            const freshToken = await getFreshToken();
+            if (freshToken) {
+              await loadProducts(freshToken);
+            }
           }}
         />
       )}

@@ -2,8 +2,8 @@ import React from 'react';
 import Link from 'next/link';
 
 export const metadata = {
-  title: 'Terms of Service — PICKORA',
-  description: 'Terms and conditions governing the use of PICKORA platform and services. Shop smarter, not harder.',
+  title: 'Terms of Service — SHREORA',
+  description: 'Terms and conditions governing the use of SHREORA platform and services. Shop smarter, not harder.',
 };
 
 export default function TermsPage() {
@@ -17,7 +17,7 @@ export default function TermsPage() {
           Terms of Service
         </h1>
         <p className="text-base text-brand-charcoal/70 mt-2">
-          Effective Date: November 2026. By accessing PICKORA, you agree to these terms.
+          Effective Date: November 2026. By accessing SHREORA, you agree to these terms.
         </p>
       </div>
 
@@ -27,7 +27,7 @@ export default function TermsPage() {
             1. Nature of the Platform
           </h2>
           <p>
-            PICKORA is an editorial product discovery and curation platform. <strong>PICKORA does not sell, ship, inventory, or directly process payments for any products listed on this website.</strong> All purchases take place directly on third-party merchant platforms (such as Amazon India or Flipkart).
+            SHREORA is an editorial product discovery and curation platform. <strong>SHREORA does not sell, ship, inventory, or directly process payments for any products listed on this website.</strong> All purchases take place directly on third-party merchant platforms (such as Amazon India or Flipkart).
           </p>
         </section>
 
@@ -45,7 +45,7 @@ export default function TermsPage() {
             3. Intellectual Property
           </h2>
           <p>
-            All original editorial articles, product evaluations, curation selections, and layout design on PICKORA are protected under Indian and international copyright laws. Unauthorized reproduction or scraping of content is prohibited.
+            All original editorial articles, product evaluations, curation selections, and layout design on SHREORA are protected under Indian and international copyright laws. Unauthorized reproduction or scraping of content is prohibited.
           </p>
         </section>
 
@@ -54,7 +54,7 @@ export default function TermsPage() {
             4. Limitation of Liability
           </h2>
           <p>
-            PICKORA shall not be liable for any dispute, defect, delivery delay, or warranty claim arising between you and an external merchant. Warranty and return claims must be handled directly with the merchant where the product was purchased.
+            SHREORA shall not be liable for any dispute, defect, delivery delay, or warranty claim arising between you and an external merchant. Warranty and return claims must be handled directly with the merchant where the product was purchased.
           </p>
         </section>
       </div>

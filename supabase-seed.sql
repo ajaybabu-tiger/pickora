@@ -4,16 +4,31 @@
 -- https://supabase.com/dashboard/project/cikmppnzoiylsxylinnh/sql/new
 -- ========================================================
 
--- Ensure write policy allows updates from the admin portal
+-- Ensure authenticated admins can manage products while keeping RLS enabled
 DROP POLICY IF EXISTS "Authenticated users can manage products" ON public.products;
 DROP POLICY IF EXISTS "Enable write access for admin dashboard" ON public.products;
+DROP POLICY IF EXISTS "Authenticated admins can insert products" ON public.products;
+DROP POLICY IF EXISTS "Authenticated admins can update products" ON public.products;
+DROP POLICY IF EXISTS "Authenticated admins can delete products" ON public.products;
 
-CREATE POLICY "Enable write access for admin dashboard"
+CREATE POLICY "Authenticated admins can insert products"
   ON public.products
-  FOR ALL
-  TO anon, authenticated
+  FOR INSERT
+  TO authenticated
+  WITH CHECK (true);
+
+CREATE POLICY "Authenticated admins can update products"
+  ON public.products
+  FOR UPDATE
+  TO authenticated
   USING (true)
   WITH CHECK (true);
+
+CREATE POLICY "Authenticated admins can delete products"
+  ON public.products
+  FOR DELETE
+  TO authenticated
+  USING (true);
 
 -- Insert Curated Initial Products
 INSERT INTO public.products (

@@ -2,6 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import { ArrowUpRight, ShieldCheck } from 'lucide-react';
 import { CATEGORIES } from '@/data/categories';
+import { ShreoraLogo } from './ShreoraLogo';
 
 export function Footer() {
   return (
@@ -11,13 +12,8 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-brand-white/10">
           {/* Brand Info */}
           <div className="lg:col-span-2 space-y-4">
-            <Link href="/" className="inline-flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg bg-brand-emerald text-brand-white flex items-center justify-center font-display font-extrabold text-sm">
-                PK
-              </div>
-              <span className="font-display font-extrabold text-xl tracking-tight text-brand-white">
-                PICKORA<span className="text-brand-emerald">.</span>
-              </span>
+            <Link href="/" className="group inline-flex items-center" aria-label="SHREORA Home">
+              <ShreoraLogo variant="dark" size="md" showTagline />
             </Link>
 
             <p className="text-sm text-brand-white/70 leading-relaxed max-w-sm">
@@ -74,8 +70,8 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/collections/under-999" className="hover:text-brand-emerald transition-colors">
-                  The Under ₹999 Collection
+                <Link href="/collections/under-99" className="hover:text-brand-emerald transition-colors">
+                  The Under ₹99 Collection
                 </Link>
               </li>
               <li>
@@ -104,7 +100,7 @@ export function Footer() {
             <ul className="space-y-2.5 text-xs text-brand-white/70">
               <li>
                 <Link href="/about" className="hover:text-brand-emerald transition-colors">
-                  About Pickora
+                  About SHREORA
                 </Link>
               </li>
               <li>
@@ -139,13 +135,13 @@ export function Footer() {
         {/* Affiliate Disclosure Banner */}
         <div className="py-6 border-b border-brand-white/10 text-xs text-brand-white/60 leading-relaxed">
           <p>
-            <strong className="text-brand-white/80">Affiliate Disclosure:</strong> Pickora is an independent editorial discovery platform. When you click our links to external retailers such as Amazon India or Flipkart and make a purchase, we may earn an affiliate commission at zero additional cost to you. We only recommend products our editorial team considers genuinely useful. Verified prices and availability are subject to merchant updates.
+            <strong className="text-brand-white/80">Affiliate Disclosure:</strong> SHREORA is an independent editorial discovery platform. When you click our links to external retailers such as Amazon India or Flipkart and make a purchase, we may earn an affiliate commission at zero additional cost to you. We only recommend products our editorial team considers genuinely useful. Verified prices and availability are subject to merchant updates.
           </p>
         </div>
 
         {/* Bottom Bar */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-brand-white/50 gap-4">
-          <p>© {new Date().getFullYear()} Pickora. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} SHREORA. All rights reserved.</p>
 
           <div className="flex items-center gap-6">
             <Link href="/privacy" className="hover:text-brand-white transition-colors">Privacy</Link>

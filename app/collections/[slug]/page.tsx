@@ -13,10 +13,10 @@ export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({ params }: CollectionPageProps) {
   const collection = collectionService.getBySlug(params.slug);
-  if (!collection) return { title: 'Collection Not Found — PICKORA' };
+  if (!collection) return { title: 'Collection Not Found — SHREORA' };
 
   return {
-    title: `${collection.name} — PICKORA`,
+    title: `${collection.name} — SHREORA`,
     description: collection.description,
   };
 }
@@ -26,8 +26,8 @@ export default async function CollectionDetailPage({ params }: CollectionPagePro
   if (!collection) notFound();
 
   const allProducts = await productService.getAll();
-  const matchedProducts = collection.slug === 'under-999'
-    ? allProducts.filter(p => p.under999 || p.price <= 999)
+  const matchedProducts = collection.slug === 'under-99'
+    ? allProducts.filter(p => p.under999 || p.price <= 99)
     : allProducts.filter(p => collection.productIds.includes(p.id));
 
   return (

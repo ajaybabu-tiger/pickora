@@ -37,7 +37,7 @@ export default function ContactPage() {
           Direct Inquiries
         </span>
         <h1 className="font-display font-extrabold text-3xl sm:text-5xl text-brand-charcoal mt-1">
-          Contact PICKORA
+          Contact SHREORA
         </h1>
         <p className="text-base text-brand-charcoal/70 mt-2">
           Shop smarter, not harder. Have a product recommendation, spotted a broken link, or have an editorial question? We read every message.
@@ -57,8 +57,8 @@ export default function ContactPage() {
                 <Mail className="w-4 h-4 text-brand-emerald shrink-0 mt-0.5" />
                 <div>
                   <p className="font-semibold text-brand-charcoal">Editorial &amp; Corrections</p>
-                  <a href="mailto:editor@usefulfinds.in" className="hover:text-brand-emerald">
-                    editor@usefulfinds.in
+                  <a href="mailto:editor@shreora.in" className="hover:text-brand-emerald">
+                    editor@shreora.in
                   </a>
                 </div>
               </div>

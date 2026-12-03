@@ -2,11 +2,11 @@ import { Collection } from './types';
 
 export const COLLECTIONS: Collection[] = [
   {
-    id: 'col-under-999',
-    slug: 'under-999',
-    name: 'The Under ₹999 Collection',
+    id: 'col-under-99',
+    slug: 'under-99',
+    name: 'The Under ₹99 Collection',
     headline: 'Great Finds. Smaller Budgets.',
-    description: 'Remarkable everyday upgrades, clever organizers, and high-utility tools priced under ₹999 with zero compromises on daily usability.',
+    description: 'Remarkable everyday upgrades, clever organizers, and high-utility tools priced under ₹99 with zero compromises on daily usability.',
     bannerImage: 'https://images.unsplash.com/photo-1491933382434-500287f9b54b?auto=format&fit=crop&w=1200&q=80',
     productIds: ['prod-cable-organizer', 'prod-desk-pad', 'prod-milk-frother', 'prod-screen-cleaning-kit', 'prod-mini-umbrella', 'prod-keychain-multitool', 'prod-book-light'],
   },

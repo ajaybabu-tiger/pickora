@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { ShieldCheck, Info, Check } from 'lucide-react';
 
 export const metadata = {
-  title: 'Affiliate Disclosure — PICKORA',
+  title: 'Affiliate Disclosure — SHREORA',
   description: 'Full disclosure regarding affiliate links and commissions, in compliance with ASCI and FTC regulations. Shop smarter, not harder.',
 };
 
@@ -30,7 +30,7 @@ export default function AffiliateDisclosurePage() {
             Plain English Summary
           </h3>
           <p className="text-xs sm:text-sm text-brand-charcoal/80 leading-relaxed">
-            PICKORA is free to use. When you click our links to external retailers like Amazon India or Flipkart and complete a purchase, we may receive a small referral commission. <strong>This never increases the price you pay.</strong> You pay the exact same price whether you use our links or navigate directly.
+            SHREORA is free to use. When you click our links to external retailers like Amazon India or Flipkart and complete a purchase, we may receive a small referral commission. <strong>This never increases the price you pay.</strong> You pay the exact same price whether you use our links or navigate directly.
           </p>
         </div>
 
@@ -39,7 +39,7 @@ export default function AffiliateDisclosurePage() {
             1. Amazon Associates Disclosure
           </h2>
           <p>
-            PICKORA is a participant in the Amazon Associates Programme, an affiliate advertising programme designed to provide a means for sites to earn advertising fees by advertising and linking to Amazon.in. As an Amazon Associate, we earn from qualifying purchases.
+            SHREORA is a participant in the Amazon Associates Programme, an affiliate advertising programme designed to provide a means for sites to earn advertising fees by advertising and linking to Amazon.in. As an Amazon Associate, we earn from qualifying purchases.
           </p>
         </section>
 

@@ -2,8 +2,8 @@ import React from 'react';
 import Link from 'next/link';
 
 export const metadata = {
-  title: 'Privacy Policy — PICKORA',
-  description: 'How PICKORA collects, uses, and safeguards your data in compliance with the DPDP Act 2023. Shop smarter, not harder.',
+  title: 'Privacy Policy — SHREORA',
+  description: 'How SHREORA collects, uses, and safeguards your data in compliance with the DPDP Act 2023. Shop smarter, not harder.',
 };
 
 export default function PrivacyPolicyPage() {
@@ -17,7 +17,7 @@ export default function PrivacyPolicyPage() {
           Privacy Policy
         </h1>
         <p className="text-base text-brand-charcoal/70 mt-2">
-          Effective Date: November 2026. PICKORA respects your privacy and complies with India’s Digital Personal Data Protection (DPDP) Act, 2023.
+          Effective Date: November 2026. SHREORA respects your privacy and complies with India’s Digital Personal Data Protection (DPDP) Act, 2023.
         </p>
       </div>
 
@@ -27,7 +27,7 @@ export default function PrivacyPolicyPage() {
             1. Information We Collect
           </h2>
           <p>
-            PICKORA operates on a privacy-first principle. We do not require visitors to register for accounts to browse finds, save items to wishlists, or use our comparison matrix.
+            SHREORA operates on a privacy-first principle. We do not require visitors to register for accounts to browse finds, save items to wishlists, or use our comparison matrix.
           </p>
           <ul className="list-disc pl-5 space-y-2 text-xs">
             <li>
@@ -56,7 +56,7 @@ export default function PrivacyPolicyPage() {
             3. Google AdSense &amp; Advertising
           </h2>
           <p>
-            PICKORA may display advertising through Google AdSense. Google uses cookies (including the DoubleClick cookie) to serve relevant advertisements based on a user’s prior visits to this website or other websites on the internet. You can opt out of personalized advertising by visiting <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer" className="text-brand-emerald underline">Google Ads Settings</a>.
+            SHREORA may display advertising through Google AdSense. Google uses cookies (including the DoubleClick cookie) to serve relevant advertisements based on a user’s prior visits to this website or other websites on the internet. You can opt out of personalized advertising by visiting <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer" className="text-brand-emerald underline">Google Ads Settings</a>.
           </p>
         </section>
 
@@ -65,7 +65,7 @@ export default function PrivacyPolicyPage() {
             4. Data Retention &amp; Your Rights
           </h2>
           <p>
-            If you subscribe to our newsletter, you may unsubscribe at any time using the one-click unsubscribe link at the bottom of any email. You may also request deletion of any contact correspondence by emailing <a href="mailto:privacy@pickora.in" className="text-brand-emerald underline">privacy@pickora.in</a>.
+            If you subscribe to our newsletter, you may unsubscribe at any time using the one-click unsubscribe link at the bottom of any email. You may also request deletion of any contact correspondence by emailing <a href="mailto:privacy@shreora.in" className="text-brand-emerald underline">privacy@shreora.in</a>.
           </p>
         </section>
       </div>

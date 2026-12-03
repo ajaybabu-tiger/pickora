@@ -99,13 +99,18 @@ export function AdminProductModal({
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    if (!open) return;
     setForm(initialProduct);
     setSlugTouched(!isNew);
     setSpecRows(toSpecRows(initialProduct.specs));
+    setTagInput('');
+    setProInput('');
+    setConInput('');
+    setBestForInput('');
     setViewMode('edit');
     setError(null);
     setUploadProgressText(null);
-  }, [initialProduct, isNew, open]);
+  }, [open, initialProduct.id, isNew]);
 
   if (!open) return null;
 
@@ -127,7 +132,7 @@ export function AdminProductModal({
     setForm((prev) => ({
       ...prev,
       price: numeric,
-      under999: raw !== '' && !Number.isNaN(numeric) ? numeric <= 999 : prev.under999,
+      under999: raw !== '' && !Number.isNaN(numeric) ? numeric <= 99 : prev.under999,
     }));
   };
 
@@ -147,7 +152,14 @@ export function AdminProductModal({
 
     const supabase = await loadSupabaseClient();
     if (!supabase) {
-      throw new Error('Supabase client is not configured.');
+      throw new Error('Supabase client is not configured. Check NEXT_PUBLIC_SUPABASE_URL and anon/publishable key.');
+    }
+
+    const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
+    if (sessionError || !sessionData?.session?.access_token) {
+      throw new Error(
+        'Your Supabase admin session is missing or expired. Please sign in at /admin/login before uploading images.'
+      );
     }
 
     const ext = file.name.split('.').pop()?.toLowerCase() || 'jpg';
@@ -163,12 +175,17 @@ export function AdminProductModal({
       });
 
     if (uploadError) {
-      if (/row-level security|policy|not authorized|403/i.test(uploadError.message)) {
+      if (/bucket not found/i.test(uploadError.message)) {
         throw new Error(
-          `Upload blocked by Supabase Storage policy on bucket "${PRODUCT_IMAGES_BUCKET}". Ensure authenticated users have INSERT/SELECT policies on storage.objects for "${PRODUCT_IMAGES_BUCKET}".`
+          `Supabase Storage bucket "${PRODUCT_IMAGES_BUCKET}" was not found. Create a public bucket named "${PRODUCT_IMAGES_BUCKET}" in Supabase Storage.`
         );
       }
-      throw new Error(uploadError.message);
+      if (/row-level security|policy|not authorized|403/i.test(uploadError.message)) {
+        throw new Error(
+          `Upload blocked by Supabase Storage policy on bucket "${PRODUCT_IMAGES_BUCKET}": ${uploadError.message}. Ensure authenticated users have INSERT and SELECT policies on storage.objects for bucket_id = '${PRODUCT_IMAGES_BUCKET}'.`
+        );
+      }
+      throw new Error(`Storage upload failed: ${uploadError.message}`);
     }
 
     const { data: publicData } = supabase.storage
@@ -271,6 +288,10 @@ export function AdminProductModal({
   };
 
   const submitProduct = async (publishOverride?: boolean) => {
+    if (saving) return;
+    if (uploadingThumb || uploadingGallery) {
+      return setError('Please wait for image uploads to finish before saving the product.');
+    }
     setError(null);
 
     if (!form.name.trim()) return setError('Product name is required.');
@@ -290,7 +311,6 @@ export function AdminProductModal({
     }
     if (!form.thumbnail.trim()) return setError('Primary thumbnail image is required.');
     if (!form.description.trim()) return setError('Description is required.');
-    if (!form.editorialReview.trim()) return setError('Editorial review is required.');
 
     const computedSlug = slugify(form.slug || form.name);
     if (!computedSlug) return setError('Unable to generate a valid slug from the product name.');
@@ -310,22 +330,40 @@ export function AdminProductModal({
 
     setSaving(true);
     try {
+      const supabase = await loadSupabaseClient();
+      const sessionRes = supabase ? await supabase.auth.getSession() : null;
+      const freshToken = sessionRes?.data?.session?.access_token || accessToken;
+
+      if (!freshToken) {
+        setError('Your Supabase admin session has expired. Please sign in again at /admin/login.');
+        setSaving(false);
+        return;
+      }
+
       const res = await fetch('/api/admin/products', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${accessToken}`,
+          Authorization: `Bearer ${freshToken}`,
         },
         body: JSON.stringify(payload),
       });
 
       const result = await res.json();
-      if (!res.ok || !result.success) {
-        setError(result.error || 'Failed to save product to Supabase.');
+      if (!res.ok || !result.success || !result.data) {
+        const msgParts = [result.error || `Failed to save product to Supabase (HTTP ${res.status}).`];
+        if (result.code) msgParts.push(`[Code: ${result.code}]`);
+        setError(msgParts.join(' '));
         setSaving(false);
         return;
       }
 
+      // Reset transient inputs only after Supabase confirms insertion/update
+      setTagInput('');
+      setProInput('');
+      setConInput('');
+      setBestForInput('');
+      setUploadProgressText(null);
       onSaved(result.data, isNew);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Network error while saving product.');
@@ -404,7 +442,7 @@ export function AdminProductModal({
           <div className="space-y-6">
             <div className="p-4 rounded-2xl bg-brand-offwhite border border-brand-border flex items-center justify-between text-xs">
               <span className="font-semibold text-brand-charcoal/70">
-                Previewing how this product appears on the public PICKORA website.
+                Previewing how this product appears on the public SHREORA website.
               </span>
               <span className={`px-2.5 py-1 rounded-full font-bold ${
                 form.published ? 'bg-emerald-100 text-emerald-800' : 'bg-gray-200 text-gray-700'
@@ -451,9 +489,9 @@ export function AdminProductModal({
                       Editor&apos;s Pick
                     </span>
                   )}
-                  {form.under999 && (
+                  {(form.under999 || (Number(form.price) > 0 && Number(form.price) <= 99)) && (
                     <span className="px-2 py-0.5 rounded-full bg-brand-emerald text-brand-white font-bold uppercase text-[10px]">
-                      Under ₹999
+                      Under ₹99
                     </span>
                   )}
                 </div>
@@ -892,14 +930,13 @@ export function AdminProductModal({
 
               <div>
                 <label className="block font-bold text-brand-charcoal mb-1">
-                  Editorial Review (Why We Selected This) <span className="text-rose-500">*</span>
+                  Editorial Review (Optional)
                 </label>
                 <textarea
                   rows={3}
-                  required
                   value={form.editorialReview}
                   onChange={(e) => setForm({ ...form, editorialReview: e.target.value })}
-                  placeholder="Honest editorial verdict..."
+                  placeholder="Optional editorial note (saved if supported by database table)..."
                   className="w-full px-3.5 py-2.5 rounded-xl bg-brand-offwhite border border-brand-border outline-none focus:ring-1 focus:ring-brand-emerald"
                 />
               </div>
@@ -1120,7 +1157,7 @@ export function AdminProductModal({
                     ['published', 'Published'],
                     ['featured', 'Featured'],
                     ['trending', 'Trending'],
-                    ['under999', 'Under ₹999'],
+                    ['under999', 'Under ₹99'],
                     ['editorsPick', "Editor's Pick"],
                     ['newArrival', 'New Arrival'],
                   ] as const

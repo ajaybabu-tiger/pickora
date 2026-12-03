@@ -13,10 +13,10 @@ export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({ params }: CategoryPageProps) {
   const category = categoryService.getBySlug(params.slug);
-  if (!category) return { title: 'Category Not Found — PICKORA' };
+  if (!category) return { title: 'Category Not Found — SHREORA' };
 
   return {
-    title: `${category.name} — PICKORA`,
+    title: `${category.name} — SHREORA`,
     description: category.description,
   };
 }

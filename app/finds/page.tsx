@@ -4,7 +4,7 @@ import { FindsCatalogClient } from '@/components/FindsCatalogClient';
 export const dynamic = 'force-dynamic';
 
 export const metadata = {
-  title: 'All Discoveries — PICKORA',
+  title: 'All Discoveries — SHREORA',
   description: 'Shop smarter, not harder. Explore curated products, clever desk setups, everyday carry tools, and worthwhile upgrades for Indian shoppers.',
 };
 

@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { createAuthenticatedSupabaseClient, getSupabaseClient } from '@/lib/supabaseClient';
+import { createAuthenticatedSupabaseClient } from '@/lib/supabaseClient';
 import { productService } from '@/lib/supabase';
 import { Product } from '@/data/types';
 
@@ -11,21 +11,11 @@ async function requireAdminClient(req: Request) {
   const token = match?.[1]?.trim();
 
   if (!token) {
-    return { error: NextResponse.json({ error: 'Authentication required.' }, { status: 401 }) };
-  }
-
-  // Support passkey authentication
-  const validPasskeys = new Set([
-    'usefulfinds2026',
-    'pickora2026',
-    process.env.ADMIN_PASSKEY?.trim(),
-  ].filter(Boolean));
-
-  if (validPasskeys.has(token)) {
-    const anonClient = getSupabaseClient();
     return {
-      client: anonClient,
-      user: { id: 'admin-passkey-user', email: 'admin@pickora.in' },
+      error: NextResponse.json(
+        { error: 'Authentication required. Please sign in with your Supabase admin account.' },
+        { status: 401 }
+      ),
     };
   }
 
@@ -36,7 +26,16 @@ async function requireAdminClient(req: Request) {
 
   const { data, error } = await client.auth.getUser(token);
   if (error || !data?.user) {
-    return { error: NextResponse.json({ error: 'Invalid or expired admin session.' }, { status: 401 }) };
+    return {
+      error: NextResponse.json(
+        {
+          error:
+            error?.message ||
+            'Invalid or expired Supabase admin session. Please sign in again.',
+        },
+        { status: 401 }
+      ),
+    };
   }
 
   return { client, user: data.user };
@@ -66,7 +65,6 @@ function validateProductPayload(body: Partial<Product>): string | null {
   }
   if (!body.thumbnail?.trim()) return 'Thumbnail image is required.';
   if (!body.description?.trim()) return 'Description is required.';
-  if (!body.editorialReview?.trim()) return 'Editorial review is required.';
   if (
     body.rating !== undefined &&
     body.rating !== null &&
@@ -115,6 +113,7 @@ export async function POST(req: Request) {
       ...product,
       id: product.id?.trim() || `prod-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
       lastVerifiedDate: product.lastVerifiedDate || new Date().toISOString().split('T')[0],
+      editorialReview: typeof product.editorialReview === 'string' ? product.editorialReview : '',
       images: Array.isArray(product.images) ? product.images : [],
       specs: product.specs && typeof product.specs === 'object' ? product.specs : {},
       pros: Array.isArray(product.pros) ? product.pros : [],
@@ -124,11 +123,20 @@ export async function POST(req: Request) {
     };
 
     const result = await productService.upsert(normalizedProduct, auth.client, {
+      isNew: Boolean(isNew),
       autoDeduplicateSlug: Boolean(isNew),
     });
 
     if (!result.success) {
-      return NextResponse.json({ error: result.error }, { status: result.statusCode || 500 });
+      return NextResponse.json(
+        {
+          error: result.error,
+          code: result.code,
+          details: result.details,
+          hint: result.hint,
+        },
+        { status: result.statusCode || 500 }
+      );
     }
 
     return NextResponse.json({ success: true, data: result.data });

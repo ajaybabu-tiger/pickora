@@ -3,9 +3,10 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Search, Bookmark, Scale, Menu, X, ArrowUpRight, Sparkles } from 'lucide-react';
+import { Search, Bookmark, Scale, Menu, X } from 'lucide-react';
 import { useSavedFinds, useCompareList } from '@/lib/store';
 import { SearchModal } from './SearchModal';
+import { ShreoraLogo } from './ShreoraLogo';
 
 export function Navbar() {
   const pathname = usePathname();
@@ -32,7 +33,7 @@ export function Navbar() {
   const navLinks = [
     { label: 'Discover', href: '/finds' },
     { label: 'Categories', href: '/categories' },
-    { label: 'Under ₹999', href: '/collections/under-999' },
+    { label: 'Under ₹99', href: '/collections/under-99' },
     { label: 'Trending', href: '/finds?filter=trending' },
     { label: 'Guides', href: '/guides' },
   ];
@@ -49,19 +50,13 @@ export function Navbar() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between">
             {/* Left: Brand Identity */}
-            <div className="flex items-center gap-8">
-              <Link href="/" className="group flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-brand-charcoal text-brand-white flex items-center justify-center font-display font-extrabold text-sm tracking-tight group-hover:bg-brand-emerald transition-colors shadow-subtle">
-                  PK
-                </div>
-                <div className="flex flex-col">
-                  <span className="font-display font-extrabold text-lg tracking-tight text-brand-charcoal leading-none">
-                    PICKORA<span className="text-brand-emerald">.</span>
-                  </span>
-                  <span className="text-[10px] font-semibold tracking-wider text-brand-charcoal/50 mt-0.5">
-                    Shop smarter, not harder
-                  </span>
-                </div>
+            <div className="flex items-center gap-6 lg:gap-8">
+              <Link
+                href="/"
+                className="group inline-flex items-center focus:outline-none"
+                aria-label="SHREORA Home"
+              >
+                <ShreoraLogo variant="light" size="md" showTagline compactOnMobile />
               </Link>
 
               {/* Desktop Nav Links */}
@@ -94,7 +89,7 @@ export function Navbar() {
                 aria-label="Open search dialog"
               >
                 <Search className="w-3.5 h-3.5 text-brand-charcoal/60 group-hover:text-brand-emerald transition-colors" />
-                <span className="hidden sm:inline">Search Pickora...</span>
+                <span className="hidden sm:inline">Search SHREORA...</span>
                 <kbd className="hidden lg:inline text-[10px] font-sans px-1.5 py-0.5 rounded bg-brand-white border border-brand-border text-brand-charcoal/50">
                   ⌘K
                 </kbd>
@@ -151,6 +146,9 @@ export function Navbar() {
         {/* Mobile Navigation Drawer */}
         {mobileMenuOpen && (
           <div className="md:hidden bg-brand-white border-b border-brand-border px-4 pt-3 pb-6 space-y-3 animate-fade-in shadow-lg">
+            <div className="flex items-center justify-between pb-2 border-b border-brand-border/60">
+              <ShreoraLogo variant="light" size="sm" showTagline />
+            </div>
             <div className="grid grid-cols-2 gap-2 pt-1 pb-3 border-b border-brand-border">
               {navLinks.map((link) => (
                 <Link
@@ -186,7 +184,7 @@ export function Navbar() {
             </div>
 
             <div className="pt-2 border-t border-brand-border flex items-center justify-between text-xs text-brand-charcoal/60">
-              <Link href="/about" className="hover:text-brand-emerald">About Pickora</Link>
+              <Link href="/about" className="hover:text-brand-emerald">About SHREORA</Link>
               <Link href="/editorial-policy" className="hover:text-brand-emerald">Editorial Policy</Link>
               <Link href="/admin" className="font-semibold text-brand-emerald">Admin Portal</Link>
             </div>

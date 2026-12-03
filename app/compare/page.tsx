@@ -4,7 +4,7 @@ import { CompareClient } from '@/components/CompareClient';
 export const dynamic = 'force-dynamic';
 
 export const metadata = {
-  title: 'Compare Finds — PICKORA',
+  title: 'Compare Finds — SHREORA',
   description: 'Side-by-side product comparison engine for verified gadgets, everyday tools, and lifestyle finds in India. Shop smarter, not harder.',
 };
 

@@ -4,7 +4,7 @@ import { productService, categoryService, guideService, collectionService } from
 export const dynamic = 'force-dynamic';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://usefulfinds.in';
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://shreora.in';
   const now = new Date();
 
   const [products, guides] = await Promise.all([

@@ -122,9 +122,9 @@ export function ProductDetailClient({
                   Editor’s Pick
                 </span>
               )}
-              {product.under999 && (
+              {(product.under999 || product.price <= 99) && (
                 <span className="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-brand-emerald text-brand-white shadow-subtle">
-                  Under ₹999
+                  Under ₹99
                 </span>
               )}
             </div>
@@ -238,7 +238,7 @@ export function ProductDetailClient({
 
           {/* Affiliate Disclosure Mini */}
           <div className="p-3.5 rounded-xl bg-brand-offwhite border border-brand-border text-[11px] text-brand-charcoal/60 leading-relaxed">
-            <strong className="text-brand-charcoal/80">Transparency Note:</strong> As an independent publication, Pickora earns a small referral commission if you complete a purchase through our links. This does not affect our editorial assessment or price verification.
+            <strong className="text-brand-charcoal/80">Transparency Note:</strong> As an independent publication, SHREORA earns a small referral commission if you complete a purchase through our links. This does not affect our editorial assessment or price verification.
           </div>
         </div>
       </div>
@@ -258,9 +258,11 @@ export function ProductDetailClient({
             </h2>
             <div className="text-sm text-brand-charcoal/80 leading-relaxed space-y-3">
               <p>{product.description}</p>
-              <div className="p-4 rounded-2xl bg-brand-sage/40 border border-brand-sage/60 font-serif italic text-brand-charcoal text-sm leading-relaxed">
-                &ldquo;{product.editorialReview}&rdquo;
-              </div>
+              {product.editorialReview && product.editorialReview.trim() && (
+                <div className="p-4 rounded-2xl bg-brand-sage/40 border border-brand-sage/60 font-serif italic text-brand-charcoal text-sm leading-relaxed">
+                  &ldquo;{product.editorialReview}&rdquo;
+                </div>
+              )}
             </div>
           </section>
 

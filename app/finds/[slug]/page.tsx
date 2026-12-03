@@ -10,13 +10,13 @@ interface ProductPageProps {
 
 export async function generateMetadata({ params }: ProductPageProps) {
   const product = await productService.getBySlug(params.slug);
-  if (!product) return { title: 'Product Not Found — PICKORA' };
+  if (!product) return { title: 'Product Not Found — SHREORA' };
 
   return {
-    title: `${product.name} — PICKORA`,
+    title: `${product.name} — SHREORA`,
     description: `${product.tagline}. Price: ₹${product.price} on ${product.store}. Verified editorial review, pros & cons.`,
     openGraph: {
-      title: `${product.name} — PICKORA`,
+      title: `${product.name} — SHREORA`,
       description: product.tagline,
       images: [{ url: product.thumbnail }],
     },
@@ -62,7 +62,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
       },
       author: {
         '@type': 'Organization',
-        name: 'PICKORA Editorial Team',
+        name: 'SHREORA Editorial Team',
       },
       reviewBody: product.editorialReview,
     },

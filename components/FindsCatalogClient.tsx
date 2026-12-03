@@ -26,7 +26,9 @@ export function FindsCatalogClient({
   const [selectedCategory, setSelectedCategory] = useState<string>(initialCategory || 'all');
   const [selectedStore, setSelectedStore] = useState<string>('all');
   const [sortBy, setSortBy] = useState<'featured' | 'price-asc' | 'price-desc' | 'newest'>('featured');
-  const [onlyUnder999, setOnlyUnder999] = useState<boolean>(initialFilter === 'under999');
+  const [onlyUnder99, setOnlyUnder99] = useState<boolean>(
+    initialFilter === 'under99' || initialFilter === 'under999'
+  );
   const [onlyTrending, setOnlyTrending] = useState<boolean>(initialFilter === 'trending');
   const [onlyFeatured, setOnlyFeatured] = useState<boolean>(initialFilter === 'featured');
   const [onlyEditorsPick, setOnlyEditorsPick] = useState<boolean>(initialFilter === 'editors-pick');
@@ -37,7 +39,7 @@ export function FindsCatalogClient({
   // Active filter count
   const activeFiltersCount = (selectedCategory !== 'all' ? 1 : 0) +
     (selectedStore !== 'all' ? 1 : 0) +
-    (onlyUnder999 ? 1 : 0) +
+    (onlyUnder99 ? 1 : 0) +
     (onlyTrending ? 1 : 0) +
     (onlyFeatured ? 1 : 0) +
     (onlyEditorsPick ? 1 : 0) +
@@ -49,7 +51,7 @@ export function FindsCatalogClient({
     setSelectedCategory('all');
     setSelectedStore('all');
     setSortBy('featured');
-    setOnlyUnder999(false);
+    setOnlyUnder99(false);
     setOnlyTrending(false);
     setOnlyFeatured(false);
     setOnlyEditorsPick(false);
@@ -79,7 +81,7 @@ export function FindsCatalogClient({
           return false;
         }
 
-        if (onlyUnder999 && !p.under999 && p.price > 999) {
+        if (onlyUnder99 && !p.under999 && p.price > 99) {
           return false;
         }
 
@@ -107,7 +109,7 @@ export function FindsCatalogClient({
         if (sortBy === 'newest') return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
         return (b.featured ? 1 : 0) - (a.featured ? 1 : 0);
       });
-  }, [products, searchQuery, selectedCategory, selectedStore, sortBy, onlyUnder999, onlyTrending, onlyFeatured, onlyEditorsPick, onlyNewArrivals]);
+  }, [products, searchQuery, selectedCategory, selectedStore, sortBy, onlyUnder99, onlyTrending, onlyFeatured, onlyEditorsPick, onlyNewArrivals]);
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
@@ -182,14 +184,14 @@ export function FindsCatalogClient({
         <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-brand-border/60 text-xs">
           <div className="flex flex-wrap items-center gap-2">
             <button
-              onClick={() => setOnlyUnder999(!onlyUnder999)}
+              onClick={() => setOnlyUnder99(!onlyUnder99)}
               className={`px-3 py-1.5 rounded-full font-semibold transition-colors ${
-                onlyUnder999
+                onlyUnder99
                   ? 'bg-brand-emerald text-brand-white'
                   : 'bg-brand-offwhite text-brand-charcoal/70 hover:bg-brand-softgrey border border-brand-border'
               }`}
             >
-              Under ₹999 Only
+              Under ₹99 Only
             </button>
 
             <button

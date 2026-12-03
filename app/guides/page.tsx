@@ -4,8 +4,8 @@ import { guideService } from '@/lib/supabase';
 import { AdSenseSlot } from '@/components/AdSenseSlot';
 
 export const metadata = {
-  title: 'Editorial Guides & Reviews — PICKORA',
-  description: 'Original in-depth buying guides, workspace breakdowns, and lifestyle utility reviews from the PICKORA editorial team. Shop smarter, not harder.',
+  title: 'Editorial Guides & Reviews — SHREORA',
+  description: 'Original in-depth buying guides, workspace breakdowns, and lifestyle utility reviews from the SHREORA editorial team. Shop smarter, not harder.',
 };
 
 export default async function GuidesPage() {
@@ -19,7 +19,7 @@ export default async function GuidesPage() {
       <div className="border-b border-brand-border pb-8 max-w-2xl">
         <span className="text-xs font-bold uppercase tracking-wider text-brand-emerald flex items-center gap-1.5">
           <BookOpen className="w-4 h-4" />
-          The PICKORA Journal
+          The SHREORA Journal
         </span>
         <h1 className="font-display font-extrabold text-3xl sm:text-5xl text-brand-charcoal mt-1">
           Product Guides &amp; Field Reports

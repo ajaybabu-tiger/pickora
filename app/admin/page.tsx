@@ -4,8 +4,8 @@ import { AdminDashboardClient } from '@/components/AdminDashboardClient';
 export const dynamic = 'force-dynamic';
 
 export const metadata = {
-  title: 'Admin Control Center — PICKORA',
-  description: 'Manage products, upload images, update affiliate links, and maintain editorial content.',
+  title: 'Admin Control Center — SHREORA',
+  description: 'Manage SHREORA products, upload images, update affiliate links, and maintain editorial content.',
   robots: {
     index: false,
     follow: false,
