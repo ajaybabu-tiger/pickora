@@ -26,6 +26,14 @@ export const isSupabaseConfigured = Boolean(
   supabaseAnonKey !== 'your-anon-key'
 );
 
+// Reusable no-store fetch wrapper so Next.js 14 server Data Cache never serves stale Supabase responses
+const noStoreFetch: typeof fetch = (input, init) => {
+  return fetch(input, {
+    ...init,
+    cache: 'no-store',
+  });
+};
+
 // Reusable Supabase client using official client library and anon key
 let _supabaseInstance: SupabaseClient<any> | null = null;
 
@@ -33,6 +41,9 @@ export function getSupabaseClient(): SupabaseClient<any> | null {
   if (!isSupabaseConfigured) return null;
   if (!_supabaseInstance) {
     _supabaseInstance = createClient<any>(supabaseUrl, supabaseAnonKey, {
+      global: {
+        fetch: noStoreFetch,
+      },
       auth: {
         persistSession: typeof window !== 'undefined',
         autoRefreshToken: typeof window !== 'undefined',
@@ -50,6 +61,7 @@ export function createAuthenticatedSupabaseClient(accessToken: string): Supabase
   if (!isSupabaseConfigured || !accessToken) return null;
   return createClient<any>(supabaseUrl, supabaseAnonKey, {
     global: {
+      fetch: noStoreFetch,
       headers: {
         Authorization: `Bearer ${accessToken}`,
       },

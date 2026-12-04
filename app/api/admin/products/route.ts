@@ -1,9 +1,32 @@
 import { NextResponse } from 'next/server';
+import { revalidatePath } from 'next/cache';
 import { createAuthenticatedSupabaseClient } from '@/lib/supabaseClient';
 import { productService } from '@/lib/supabase';
 import { Product } from '@/data/types';
 
 export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+export const fetchCache = 'force-no-store';
+
+function revalidatePublicCatalog(slug?: string, categorySlug?: string) {
+  revalidatePath('/', 'layout');
+  revalidatePath('/');
+  revalidatePath('/finds');
+  revalidatePath('/categories');
+  if (categorySlug) {
+    revalidatePath(`/categories/${categorySlug}`);
+  }
+  revalidatePath('/categories/[slug]', 'page');
+  revalidatePath('/collections/[slug]', 'page');
+  if (slug) {
+    revalidatePath(`/finds/${slug}`);
+  }
+  revalidatePath('/finds/[slug]', 'page');
+  revalidatePath('/compare');
+  revalidatePath('/saved');
+  revalidatePath('/api/products');
+  revalidatePath('/sitemap.xml');
+}
 
 async function requireAdminClient(req: Request) {
   const authHeader = req.headers.get('authorization') || '';
@@ -139,6 +162,7 @@ export async function POST(req: Request) {
       );
     }
 
+    revalidatePublicCatalog(result.data?.slug, result.data?.categorySlug);
     return NextResponse.json({ success: true, data: result.data });
   } catch (err) {
     return NextResponse.json(
@@ -164,6 +188,7 @@ export async function DELETE(req: Request) {
       return NextResponse.json({ error: result.error }, { status: result.statusCode || 500 });
     }
 
+    revalidatePublicCatalog();
     return NextResponse.json({ success: true });
   } catch (err) {
     return NextResponse.json(

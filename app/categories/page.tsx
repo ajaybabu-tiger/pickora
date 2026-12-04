@@ -3,6 +3,8 @@ import { ArrowRight } from 'lucide-react';
 import { categoryService, productService } from '@/lib/supabase';
 
 export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+export const fetchCache = 'force-no-store';
 
 export const metadata = {
   title: 'Explore Categories — SHREORA',

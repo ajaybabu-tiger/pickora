@@ -1,10 +1,11 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { Search, X, Sparkles } from 'lucide-react';
 import { Product, Category } from '@/data/types';
 import { ProductCard } from '@/components/ProductCard';
 import { AdSenseSlot } from '@/components/AdSenseSlot';
+import { useLiveProducts } from '@/lib/useLiveProducts';
 
 interface FindsCatalogClientProps {
   products: Product[];
@@ -21,6 +22,7 @@ export function FindsCatalogClient({
   initialFilter,
   initialQuery,
 }: FindsCatalogClientProps) {
+  const liveProducts = useLiveProducts(products);
   const [searchQuery, setSearchQuery] = useState(initialQuery || '');
   const [selectedCategory, setSelectedCategory] = useState<string>(initialCategory || 'all');
   const [selectedStore, setSelectedStore] = useState<string>('all');
@@ -35,6 +37,16 @@ export function FindsCatalogClient({
   const [onlyNewArrivals, setOnlyNewArrivals] = useState<boolean>(
     initialFilter === 'new-arrivals' || initialFilter === 'new'
   );
+
+  useEffect(() => {
+    setSearchQuery(initialQuery || '');
+    setSelectedCategory(initialCategory || 'all');
+    setOnlyUnder999(initialFilter === 'under999' || initialFilter === 'under99');
+    setOnlyTrending(initialFilter === 'trending');
+    setOnlyFeatured(initialFilter === 'featured');
+    setOnlyEditorsPick(initialFilter === 'editors-pick');
+    setOnlyNewArrivals(initialFilter === 'new-arrivals' || initialFilter === 'new');
+  }, [initialCategory, initialFilter, initialQuery]);
 
   const activeFiltersCount =
     (selectedCategory !== 'all' ? 1 : 0) +
@@ -61,7 +73,7 @@ export function FindsCatalogClient({
   };
 
   const filteredProducts = useMemo(() => {
-    return products
+    return liveProducts
       .filter((p) => {
         if (searchQuery.trim()) {
           const q = searchQuery.toLowerCase().trim();
@@ -102,7 +114,7 @@ export function FindsCatalogClient({
         return (b.featured ? 1 : 0) - (a.featured ? 1 : 0);
       });
   }, [
-    products,
+    liveProducts,
     searchQuery,
     selectedCategory,
     selectedStore,

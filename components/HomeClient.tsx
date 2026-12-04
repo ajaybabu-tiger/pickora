@@ -25,6 +25,7 @@ import { ProductCard } from '@/components/ProductCard';
 import { NewsletterBox } from '@/components/NewsletterBox';
 import { AdSenseSlot } from '@/components/AdSenseSlot';
 import { RevealOnScroll } from '@/components/RevealOnScroll';
+import { useLiveProducts } from '@/lib/useLiveProducts';
 
 interface HomeClientProps {
   initialProducts: Product[];
@@ -51,23 +52,24 @@ const CATEGORY_PASTELS = [
 ];
 
 export function HomeClient({ initialProducts, categories, guides }: HomeClientProps) {
+  const liveProducts = useLiveProducts(initialProducts);
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [priceFilter, setPriceFilter] = useState<'all' | 'under500' | 'under999' | 'above999'>('all');
   const [selectedBadge, setSelectedBadge] = useState<'all' | 'trending' | 'editors-pick' | 'new'>('all');
 
-  const heroPrimary = initialProducts.find((p) => p.featured) || initialProducts[0];
-  const heroSecondary = initialProducts.filter((p) => p.id !== heroPrimary?.id).slice(0, 2);
+  const heroPrimary = liveProducts.find((p) => p.featured) || liveProducts[0];
+  const heroSecondary = liveProducts.filter((p) => p.id !== heroPrimary?.id).slice(0, 2);
 
-  const trendingProducts = initialProducts.filter((p) => p.trending).slice(0, 4);
-  const editorsPicks = initialProducts.filter((p) => p.editorsPick).slice(0, 3);
-  const newArrivals = initialProducts.filter((p) => p.newArrival).slice(0, 4);
-  const allUnder999 = initialProducts.filter((p) => p.under999 || p.price <= 999);
+  const trendingProducts = liveProducts.filter((p) => p.trending).slice(0, 4);
+  const editorsPicks = liveProducts.filter((p) => p.editorsPick).slice(0, 3);
+  const newArrivals = liveProducts.filter((p) => p.newArrival).slice(0, 4);
+  const allUnder999 = liveProducts.filter((p) => p.under999 || p.price <= 999);
   const under999Products = allUnder999.slice(0, 4);
-  const recentlyAdded = [...initialProducts]
+  const recentlyAdded = [...liveProducts]
     .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
     .slice(0, 4);
 
-  const filteredDiscovery = initialProducts.filter((p) => {
+  const filteredDiscovery = liveProducts.filter((p) => {
     if (selectedCategory !== 'all' && p.categorySlug !== selectedCategory) return false;
     if (selectedBadge === 'trending' && !p.trending) return false;
     if (selectedBadge === 'editors-pick' && !p.editorsPick) return false;
@@ -266,7 +268,7 @@ export function HomeClient({ initialProducts, categories, guides }: HomeClientPr
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {categories.map((category, idx) => {
-              const liveCount = initialProducts.filter((p) => p.categorySlug === category.slug).length;
+              const liveCount = liveProducts.filter((p) => p.categorySlug === category.slug).length;
               const Icon = CATEGORY_ICONS[category.slug] || Sparkles;
               const cardBg = CATEGORY_PASTELS[idx % CATEGORY_PASTELS.length];
 
@@ -655,7 +657,7 @@ export function HomeClient({ initialProducts, categories, guides }: HomeClientPr
 
           {filteredDiscovery.length > 0 ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {filteredDiscovery.slice(0, 8).map((product) => (
+              {filteredDiscovery.slice(0, 12).map((product) => (
                 <ProductCard key={product.id} product={product} />
               ))}
             </div>

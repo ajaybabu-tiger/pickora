@@ -14,7 +14,7 @@ export default function SavedFindsPage() {
 
   useEffect(() => {
     let cancelled = false;
-    fetch('/api/products', { cache: 'no-store' })
+    fetch(`/api/products?t=${Date.now()}`, { cache: 'no-store' })
       .then((res) => (res.ok ? res.json() : { products: [] }))
       .then((data) => {
         if (!cancelled && Array.isArray(data.products)) {

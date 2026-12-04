@@ -28,7 +28,7 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
 
       let cancelled = false;
       setLoading(true);
-      fetch('/api/products', { cache: 'no-store' })
+      fetch(`/api/products?t=${Date.now()}`, { cache: 'no-store' })
         .then((res) => (res.ok ? res.json() : { products: [] }))
         .then((data) => {
           if (!cancelled && Array.isArray(data.products)) {
@@ -69,13 +69,24 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
   const trimmed = query.trim().toLowerCase();
 
   const matchedProducts = trimmed
-    ? products.filter(
-        p =>
-          p.name.toLowerCase().includes(trimmed) ||
-          p.tagline.toLowerCase().includes(trimmed) ||
-          p.category.toLowerCase().includes(trimmed) ||
-          p.tags.some(t => t.toLowerCase().includes(trimmed))
-      ).slice(0, 5)
+    ? products
+        .filter((p) => {
+          const name = (p.name || '').toLowerCase();
+          const tagline = (p.tagline || '').toLowerCase();
+          const category = (p.category || '').toLowerCase();
+          const description = (p.description || '').toLowerCase();
+          const store = (p.store || '').toLowerCase();
+          const tags = Array.isArray(p.tags) ? p.tags : [];
+          return (
+            name.includes(trimmed) ||
+            tagline.includes(trimmed) ||
+            category.includes(trimmed) ||
+            description.includes(trimmed) ||
+            store.includes(trimmed) ||
+            tags.some((t) => String(t).toLowerCase().includes(trimmed))
+          );
+        })
+        .slice(0, 8)
     : [];
 
   const matchedCategories = trimmed
@@ -229,12 +240,12 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
 
           {trimmed && !loading && matchedProducts.length === 0 && matchedCategories.length === 0 && matchedGuides.length === 0 && (
             <div className="text-center py-8">
-              <p className="text-base font-semibold text-brand-charcoal">No discoveries found for &quot;{query}&quot;</p>
-              <p className="text-sm text-brand-charcoal/60 mt-1">Try exploring categories or searching with broader terms like &quot;desk&quot; or &quot;coffee&quot;.</p>
+              <p className="text-base font-semibold text-brand-plum">No discoveries found for &quot;{query}&quot;</p>
+              <p className="text-sm text-brand-muted mt-1">Try exploring categories or searching with broader terms like &quot;earrings&quot;, &quot;fashion&quot;, or &quot;home&quot;.</p>
               <Link
                 href="/finds"
                 onClick={onClose}
-                className="inline-block mt-4 text-xs font-semibold px-4 py-2 rounded-full bg-brand-charcoal text-brand-white hover:bg-brand-emerald transition-colors"
+                className="inline-block mt-4 text-xs font-semibold px-4 py-2 rounded-full bg-brand-purple text-white hover:bg-brand-purpleHover transition-colors"
               >
                 Browse All Finds
               </Link>

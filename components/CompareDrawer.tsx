@@ -13,7 +13,7 @@ export function CompareDrawer() {
   useEffect(() => {
     if (compareIds.length === 0) return;
     let cancelled = false;
-    fetch('/api/products', { cache: 'no-store' })
+    fetch(`/api/products?t=${Date.now()}`, { cache: 'no-store' })
       .then((res) => (res.ok ? res.json() : { products: [] }))
       .then((data) => {
         if (!cancelled && Array.isArray(data.products)) {

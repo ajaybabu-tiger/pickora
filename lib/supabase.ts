@@ -1,3 +1,4 @@
+import { unstable_noStore as noStore } from 'next/cache';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { Product, GuideArticle, Category, Collection, StoreName } from '@/data/types';
 import { PRODUCTS } from '@/data/products';
@@ -58,7 +59,10 @@ export function mapRowToProduct(item: any): Product {
     name: String(item.name),
     tagline: String(item.tagline || ''),
     category: String(item.category || ''),
-    categorySlug: String(item.category_slug || ''),
+    categorySlug: resolveCategorySlug(
+      String(item.category || ''),
+      item.category_slug ? String(item.category_slug) : undefined
+    ),
     price: Number(item.price) || 0,
     originalPrice:
       item.original_price !== null && item.original_price !== undefined
@@ -236,6 +240,7 @@ export const productService = {
    * Falls back to local curated catalog only when Supabase is unconfigured.
    */
   async getAll(): Promise<Product[]> {
+    noStore();
     const client = getSupabaseClient();
     if (!client) return PRODUCTS.filter((p) => p.published !== false);
 
@@ -262,6 +267,7 @@ export const productService = {
    * Fetches a single published product by slug for public product detail pages.
    */
   async getBySlug(slug: string): Promise<Product | null> {
+    noStore();
     const client = getSupabaseClient();
     if (!client) {
       return PRODUCTS.find((p) => p.slug === slug && p.published !== false) || null;
@@ -291,6 +297,7 @@ export const productService = {
    * Fetches all products (including drafts) using an authenticated admin Supabase client.
    */
   async getAdminAll(adminClient: SupabaseClient<any> | null): Promise<{ data: Product[]; error?: string }> {
+    noStore();
     if (!adminClient) {
       return { data: [], error: 'Authenticated Supabase client is required.' };
     }

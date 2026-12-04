@@ -31,6 +31,7 @@ import { Product, GuideArticle, Collection, Category, StoreName } from '@/data/t
 import { formatINR, formatDate, slugify } from '@/lib/utils';
 import { AdminProductModal } from '@/components/AdminProductModal';
 import { ShreoraIcon } from '@/components/ShreoraLogo';
+import { notifyProductsUpdated } from '@/lib/useLiveProducts';
 
 async function loadSupabaseClient() {
   const mod = await import('@/lib/supabaseClient');
@@ -236,6 +237,8 @@ export function AdminDashboardClient({
         return;
       }
       setProducts((prev) => prev.map((p) => (p.id === product.id ? json.data : p)));
+      notifyProductsUpdated();
+      router.refresh();
       showToast(`Product ${updated.published ? 'published' : 'unpublished'}`);
     } catch (err) {
       showToast(err instanceof Error ? err.message : 'Network error.', 'error');
@@ -271,6 +274,8 @@ export function AdminDashboardClient({
         return;
       }
       setProducts((prev) => prev.map((p) => (p.id === product.id ? json.data : p)));
+      notifyProductsUpdated();
+      router.refresh();
       showToast(updated.featured ? 'Marked as Featured' : 'Removed from Featured');
     } catch (err) {
       showToast(err instanceof Error ? err.message : 'Network error.', 'error');
@@ -312,6 +317,8 @@ export function AdminDashboardClient({
         return;
       }
       setProducts((prev) => [json.data, ...prev]);
+      notifyProductsUpdated();
+      router.refresh();
       showToast(`Duplicated "${product.name}" as Draft`);
     } catch (err) {
       showToast(err instanceof Error ? err.message : 'Network error.', 'error');
@@ -342,6 +349,8 @@ export function AdminDashboardClient({
       }
 
       setProducts((prev) => prev.filter((p) => p.id !== deleteTarget.id));
+      notifyProductsUpdated();
+      router.refresh();
       showToast(`Deleted "${deleteTarget.name}"`);
       setDeleteTarget(null);
     } catch (err) {
@@ -994,6 +1003,8 @@ export function AdminDashboardClient({
               showToast('Product updated in Supabase');
             }
             setModalOpen(false);
+            notifyProductsUpdated();
+            router.refresh();
             const freshToken = await getFreshToken();
             if (freshToken) {
               await loadProducts(freshToken);
