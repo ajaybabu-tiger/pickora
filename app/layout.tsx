@@ -51,6 +51,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
+        <script src="https://quge5.com/88/tag.min.js" data-zone="322047" async data-cfasync="false" />
         <meta name="cuelinks-verification" content="VERIFY-CL-UBF3Z7WI" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
